@@ -50,11 +50,12 @@
   .tier-sub { position: absolute; right: 18px; bottom: 12px; font-size: 9px; letter-spacing: .06em; color: rgba(255,255,255,.55); }
   .lambda { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .nfc-front { position: absolute; left: 20px; top: 55px; width: 16px; height: 20px; color: rgba(234,211,156,.75); }
-  .chip { position: absolute; left: 40px; top: 51px; width: 36px; height: 28px; border-radius: 6px;
-    background: linear-gradient(135deg, #f1dfae, #c9a45c 50%, #8a6a2f);
-    box-shadow: inset 0 0 0 1px rgba(0,0,0,.25); }
-  .chip::before { content: ""; position: absolute; inset: 0 33%; border-left: 1px solid rgba(0,0,0,.25); border-right: 1px solid rgba(0,0,0,.25); }
-  .chip::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0,0,0,.25); }
+  .chip { position: absolute; left: 40px; top: 51px; width: 37px; height: 28px; border-radius: 6px; overflow: hidden;
+    background:
+      radial-gradient(60% 70% at 35% 30%, rgba(255,248,225,.75), transparent 60%),
+      conic-gradient(from 0deg at 50% 50%, #b48a42, #f3e2b2, #c9a45c, #fff1c8, #a8803a, #ecd59f, #b48a42);
+    box-shadow: inset 0 0 0 .6px rgba(90,64,20,.6), inset 0 1px 1px rgba(255,255,255,.5), 0 1px 2px rgba(0,0,0,.6); }
+  .chip svg { position: absolute; inset: 0; width: 100%; height: 100%; }
   .front-name { position: absolute; left: 20px; bottom: 18px; font-size: 11px; font-weight: 500; letter-spacing: .22em; color: rgba(255,255,255,.8); text-transform: uppercase; }
 
   /* back */
@@ -97,23 +98,43 @@
       <div class="wordmark"><span class="logo">BBV<svg class="lam" viewBox="0 0 62 72" aria-hidden="true"><polygon points="0,72 26,0 36,0 62,72 51,72 31,16 11,72" fill="currentColor"/></svg>L</span></div>
       <svg class="lambda" viewBox="0 0 244 154" aria-hidden="true">
         <defs>
-          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#ead39c" stop-opacity=".75"/><stop offset="1" stop-color="#8a6a2f" stop-opacity=".45"/>
+          <linearGradient id="vEdge" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f3e2b2" stop-opacity=".9"/><stop offset=".55" stop-color="#c9a45c" stop-opacity=".7"/><stop offset="1" stop-color="#8a6a2f" stop-opacity=".5"/>
+          </linearGradient>
+          <linearGradient id="vFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity=".045"/><stop offset="1" stop-color="#000" stop-opacity=".35"/>
+          </linearGradient>
+          <linearGradient id="line" x1="0" x2="1">
+            <stop offset="0" stop-color="#c9a45c" stop-opacity=".25"/><stop offset=".5" stop-color="#ead39c" stop-opacity=".7"/><stop offset="1" stop-color="#c9a45c" stop-opacity=".35"/>
           </linearGradient>
         </defs>
-        <!-- dark groove underneath, gold edge on top = engraved look -->
-        <g fill="none" stroke-linejoin="round" transform="translate(0,.6)" stroke="#000" stroke-opacity=".55" stroke-width="1.1">
-          <path d="M78 65 H111.6"/><path d="M160.4 65 H244"/>
-          <polygon points="102,41 132,116 140,116 170,41 159,41 136,102 113,41"/>
+        <!-- recessed face -->
+        <polygon points="90,46 120,120 128,120 158,46 147,46 124,106 101,46" fill="url(#vFill)"/>
+        <!-- groove shadow (down-right) and catch-light (up-left) = engraved metal -->
+        <g fill="none" stroke-linejoin="miter" stroke-width=".9">
+          <g stroke="#000" stroke-opacity=".8" transform="translate(.5,.7)">
+            <path d="M77 65 H97.7 M150.3 65 H244"/><polygon points="90,46 120,120 128,120 158,46 147,46 124,106 101,46"/>
+          </g>
+          <g stroke="#fff" stroke-opacity=".12" transform="translate(-.4,-.5)">
+            <path d="M77 65 H97.7 M150.3 65 H244"/><polygon points="90,46 120,120 128,120 158,46 147,46 124,106 101,46"/>
+          </g>
         </g>
-        <g fill="none" stroke="url(#lg)" stroke-width=".7" stroke-linejoin="round">
-          <path d="M78 65 H111.6"/><path d="M160.4 65 H244"/>
-          <polygon points="102,41 132,116 140,116 170,41 159,41 136,102 113,41"/>
-          <polyline points="126.5,107 131,120 141,120 145.5,107" stroke-opacity=".45"/>
+        <!-- gold edge -->
+        <g fill="none" stroke-linejoin="miter" stroke-miterlimit="10">
+          <path d="M77 65 H97.7 M150.3 65 H244" stroke="url(#line)" stroke-width=".6"/>
+          <polygon points="90,46 120,120 128,120 158,46 147,46 124,106 101,46" stroke="url(#vEdge)" stroke-width=".65"/>
+          <polyline points="108.26,100.31 117.65,123.5 130.35,123.5 139.74,100.31" stroke="url(#vEdge)" stroke-width=".5" stroke-opacity=".55"/>
         </g>
+        <!-- line end notch, like a metal inlay -->
+        <circle cx="244" cy="65" r="2.2" fill="#000" stroke="#c9a45c" stroke-opacity=".45" stroke-width=".5"/>
       </svg>
       <svg class="nfc-front" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 6.5a5 5 0 0 1 0 7"/><path d="M6.5 4a9 9 0 0 1 0 12"/><path d="M10 1.5a13 13 0 0 1 0 17"/></svg>
-      <div class="chip"></div>
+      <div class="chip"><svg viewBox="0 0 37 28" fill="none" stroke="#6e5223" stroke-opacity=".55" stroke-width=".55" stroke-linecap="round">
+        <rect x="12.5" y="7.5" width="12" height="13" rx="3"/>
+        <path d="M12.5 0 V7.5 M24.5 0 V7.5 M12.5 20.5 V28 M24.5 20.5 V28"/>
+        <path d="M0 9.5 H12.5 M0 18.5 H12.5 M24.5 9.5 H37 M24.5 18.5 H37"/>
+        <path d="M18.5 0 V7.5 M18.5 20.5 V28" stroke-opacity=".35"/>
+      </svg></div>
       <div class="tier">BLACK</div>
       <div class="tier-sub">Infinite</div>
       
