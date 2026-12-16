@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a0710">
+<title>VMS Black · Private Client</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.env { position: relative; width: 300px; height: 214px; animation: float 6s ease-in-out infinite; --r:-3deg; }
+.env-body { position: absolute; inset: 0; border-radius: 6px;
+  background: linear-gradient(160deg, #f6efe4, #e7dccb);
+  box-shadow: 0 30px 50px -20px rgba(0,0,0,.7), inset 0 0 0 1px rgba(138,106,47,.35); overflow: hidden; }
+.env-body::before { /* bottom fold lines */
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(to top right, transparent 49.6%, rgba(138,106,47,.25) 50%, transparent 50.4%) left/50% 100% no-repeat,
+    linear-gradient(to top left, transparent 49.6%, rgba(138,106,47,.25) 50%, transparent 50.4%) right/50% 100% no-repeat; }
+.env-flap { position: absolute; left: 0; right: 0; top: 0; height: 96px;
+  background: linear-gradient(180deg, #efe5d6, #e2d5c1);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,.15)); }
+.env-flap::after { content: ""; position: absolute; inset: 6px 10px auto; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: .6; }
+.env-to { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; color: #3d0b18; }
+.env-to small { display: block; font-size: 8px; letter-spacing: .4em; text-transform: uppercase; color: #8a6a2f; }
+.env-to span { font-family: var(--font-script); font-size: 30px; line-height: 1.2; }
+.seal { position: absolute; left: 50%; top: 96px; width: 64px; height: 64px; transform: translate(-50%, -50%);
+  border-radius: 46% 54% 50% 50% / 52% 48% 52% 48%;
+  background: radial-gradient(circle at 35% 30%, #a32a45, #6b1328 55%, #3d0b18);
+  box-shadow: 0 6px 12px rgba(0,0,0,.45), inset 0 -3px 6px rgba(0,0,0,.4), inset 0 3px 5px rgba(255,255,255,.15);
+  display: grid; place-items: center; }
+.seal::before { content: ""; position: absolute; inset: 9px; border-radius: 50%; border: 1.5px solid rgba(234,211,156,.55); box-shadow: inset 0 1px 2px rgba(0,0,0,.4); }
+.seal b { font-family: var(--font-display); font-size: 30px; font-weight: 500; color: var(--gold-light); text-shadow: 0 1px 1px rgba(0,0,0,.5); font-style: italic; }
+.peek { position: absolute; left: 50%; top: -6px; width: 250px; height: 40px; transform: translateX(-50%);
+  border-radius: 10px 10px 0 0; background: linear-gradient(135deg, #222, #050505); box-shadow: inset 0 0 0 1px rgba(201,164,92,.4); z-index: -1; }
+</style>
+</head>
+<body>
+<main class="screen">
+  <header class="topbar"><span class="monogram">VMS</span><span>Private Client</span></header>
+  <section class="greeting">
+    <p class="eyebrow">By invitation only</p>
+    <div class="rule"></div>
+    <h1>Welcome,<br><em>Valeria.</em></h1>
+    <p class="sub">Something has been reserved for you.<br>It opens only once.</p>
+  </section>
+  <div class="stage"><div class="env">
+  <div class="peek"></div>
+  <div class="env-body"><div class="env-to"><small>For the hands of</small><span>Valeria</span></div></div>
+  <div class="env-flap"></div>
+  <div class="seal"><b>V</b></div>
+</div></div>
+  <div class="cta-area">
+    <button class="cta" type="button">Break the seal</button>
+    <p class="fine">Sealed in Mexico City &middot; 25.12.2026</p>
+  </div>
+</main>
+</body>
+</html>
