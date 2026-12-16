@@ -27,11 +27,10 @@
   .card {
     position: absolute; width: 244px; aspect-ratio: 1.586; border-radius: 16px; overflow: hidden;
     background:
-      /* faceted light planes, BBVA-style, hard diagonal edges */
-      linear-gradient(118deg, transparent 72%, rgba(234,211,156,.38) 72%, rgba(201,164,92,.12) 100%),
-      linear-gradient(118deg, transparent 52%, rgba(255,255,255,.16) 52%, rgba(255,255,255,.04) 80%, transparent 80%),
-      linear-gradient(62deg, transparent 62%, rgba(255,255,255,.07) 62%, transparent 92%),
-      linear-gradient(135deg, #141416 0%, #070708 55%, #000 100%);
+      /* quiet black metal: soft top sheen, faint warm corner */
+      radial-gradient(70% 60% at 55% 0%, rgba(255,255,255,.09) 0%, transparent 70%),
+      radial-gradient(50% 60% at 100% 100%, rgba(201,164,92,.10), transparent 70%),
+      linear-gradient(160deg, #1a1a1c 0%, #0b0b0c 50%, #030303 100%);
     box-shadow:
       0 40px 60px -20px rgba(0,0,0,.9),
       inset 0 1px 0 rgba(255,255,255,.22),
@@ -45,17 +44,21 @@
 
   /* front */
   .front { left: 50%; top: 50%; z-index: 2; animation: floatFront 7s ease-in-out infinite; }
-  .wordmark { position: absolute; left: 20px; top: 18px; font-size: 32px; color: rgba(255,255,255,.92); text-shadow: 0 1px 1px rgba(0,0,0,.4); }
-  .tier { position: absolute; right: 20px; top: 26px; font-size: 9px; font-weight: 600; letter-spacing: .4em; color: rgba(234,211,156,.85); }
-  .chip { position: absolute; left: 22px; top: 70px; width: 36px; height: 28px; border-radius: 6px;
+  .wordmark { position: absolute; left: 18px; top: 13px; font-size: 24px; color: #fff; }
+  .tier { position: absolute; right: 16px; bottom: 24px; font-family: "Outfit", var(--font-body); font-style: italic; font-weight: 600; font-size: 15px; letter-spacing: .02em;
+    background: linear-gradient(180deg, #fff 0%, #d4d4d4 45%, #8d8d8d 55%, #ececec 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tier-sub { position: absolute; right: 18px; bottom: 12px; font-size: 9px; letter-spacing: .06em; color: rgba(255,255,255,.55); }
+  .lambda { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .nfc-front { position: absolute; left: 20px; top: 55px; width: 16px; height: 20px; color: rgba(234,211,156,.75); }
+  .chip { position: absolute; left: 40px; top: 51px; width: 36px; height: 28px; border-radius: 6px;
     background: linear-gradient(135deg, #f1dfae, #c9a45c 50%, #8a6a2f);
     box-shadow: inset 0 0 0 1px rgba(0,0,0,.25); }
   .chip::before { content: ""; position: absolute; inset: 0 33%; border-left: 1px solid rgba(0,0,0,.25); border-right: 1px solid rgba(0,0,0,.25); }
   .chip::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0,0,0,.25); }
-  .front-name { position: absolute; left: 22px; bottom: 18px; font-size: 11px; font-weight: 500; letter-spacing: .22em; color: rgba(255,255,255,.8); text-transform: uppercase; }
+  .front-name { position: absolute; left: 20px; bottom: 18px; font-size: 11px; font-weight: 500; letter-spacing: .22em; color: rgba(255,255,255,.8); text-transform: uppercase; }
 
   /* back */
-  .back { left: 50%; top: 50%; z-index: 1; animation: floatBack 8s ease-in-out infinite; }
+  .back { left: 50%; top: 50%; z-index: 1; filter: blur(1.6px) brightness(.85); animation: floatBack 8s ease-in-out infinite; }
   .stripe { position: absolute; left: 0; right: 0; top: 24px; height: 34px; background: linear-gradient(180deg, #050505, #151515); }
   .num { position: absolute; left: 20px; bottom: 56px; font-size: 13px; letter-spacing: .18em; color: rgba(255,255,255,.75); font-variant-numeric: tabular-nums; }
   .meta { position: absolute; left: 20px; bottom: 18px; display: flex; gap: 22px; font-size: 7px; letter-spacing: .2em; color: rgba(255,255,255,.45); text-transform: uppercase; }
@@ -92,9 +95,28 @@
     </div>
     <div class="card front">
       <div class="wordmark"><span class="logo">BBV<svg class="lam" viewBox="0 0 62 72" aria-hidden="true"><polygon points="0,72 26,0 36,0 62,72 51,72 31,16 11,72" fill="currentColor"/></svg>L</span></div>
-      <div class="tier">BLACK</div>
+      <svg class="lambda" viewBox="0 0 244 154" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ead39c" stop-opacity=".75"/><stop offset="1" stop-color="#8a6a2f" stop-opacity=".45"/>
+          </linearGradient>
+        </defs>
+        <!-- dark groove underneath, gold edge on top = engraved look -->
+        <g fill="none" stroke-linejoin="round" transform="translate(0,.6)" stroke="#000" stroke-opacity=".55" stroke-width="1.1">
+          <path d="M78 65 H110.8"/><path d="M141.2 65 H244"/>
+          <polygon points="92,112 122,37 130,37 160,112 149,112 126,51 103,112"/>
+        </g>
+        <g fill="none" stroke="url(#lg)" stroke-width=".7" stroke-linejoin="round">
+          <path d="M78 65 H110.8"/><path d="M141.2 65 H244"/>
+          <polygon points="92,112 122,37 130,37 160,112 149,112 126,51 103,112"/>
+          <polyline points="116.5,46 121,33 131,33 135.5,46" stroke-opacity=".45"/>
+        </g>
+      </svg>
+      <svg class="nfc-front" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 6.5a5 5 0 0 1 0 7"/><path d="M6.5 4a9 9 0 0 1 0 12"/><path d="M10 1.5a13 13 0 0 1 0 17"/></svg>
       <div class="chip"></div>
-      <div class="front-name">Valeria</div>
+      <div class="tier">BLACK</div>
+      <div class="tier-sub">Infinite</div>
+      
     </div>
   </div>
 
