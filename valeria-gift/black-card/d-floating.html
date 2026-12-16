@@ -28,11 +28,11 @@
     position: absolute; width: 244px; aspect-ratio: 1.586; border-radius: 16px; overflow: hidden;
     background:
       /* metal: hot spotlight + radial brushed swirl around it */
-      radial-gradient(34% 48% at 62% 22%, rgba(255,250,235,.22) 0%, rgba(255,255,255,.06) 45%, transparent 72%),
+      radial-gradient(34% 48% at 62% 22%, rgba(255,250,235,.14) 0%, rgba(255,255,255,.06) 45%, transparent 72%),
       conic-gradient(from 0deg at 62% 22%,
-        rgba(255,255,255,.02) 0deg, rgba(255,255,255,.16) 20deg, rgba(255,255,255,.02) 45deg, rgba(234,211,156,.14) 75deg,
-        rgba(255,255,255,.015) 110deg, rgba(255,255,255,.13) 150deg, rgba(255,255,255,.02) 190deg, rgba(234,211,156,.08) 230deg,
-        rgba(255,255,255,.02) 270deg, rgba(255,255,255,.17) 310deg, rgba(255,255,255,.02) 345deg, rgba(255,255,255,.02) 360deg),
+        rgba(255,255,255,.02) 0deg, rgba(255,255,255,.07) 20deg, rgba(255,255,255,.02) 45deg, rgba(234,211,156,.06) 75deg,
+        rgba(255,255,255,.015) 110deg, rgba(255,255,255,.06) 150deg, rgba(255,255,255,.02) 190deg, rgba(234,211,156,.04) 230deg,
+        rgba(255,255,255,.02) 270deg, rgba(255,255,255,.07) 310deg, rgba(255,255,255,.02) 345deg, rgba(255,255,255,.02) 360deg),
       radial-gradient(55% 65% at 100% 100%, rgba(201,164,92,.12), transparent 70%),
       linear-gradient(160deg, #19191b 0%, #0b0b0c 50%, #030303 100%);
     box-shadow:
@@ -45,7 +45,7 @@
     content: ""; position: absolute; inset: 0; pointer-events: none;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2.4' numOctaves='1' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .85 0 0 0 14 -10.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2.2' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .7 -.28'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     background-size: 110px 110px, 80px 80px;
-    opacity: .6;
+    opacity: .22;
   }
   .card::after { /* glass sheen */
     content: ""; position: absolute; inset: 0;
