@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e0206">
+<title>VMS Black · Private Client</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+  body {
+    background:
+      radial-gradient(80% 45% at 50% 52%, rgba(122,26,51,.55) 0%, transparent 70%),
+      radial-gradient(120% 50% at 50% 0%, rgba(90,18,38,.6) 0%, transparent 60%),
+      #0e0206;
+  }
+  .stage { position: relative; perspective: 1100px; min-height: 360px; }
+  .floor { position: absolute; left: 50%; bottom: 6%; width: 70%; height: 30px; transform: translateX(-50%);
+    background: radial-gradient(closest-side, rgba(0,0,0,.75), transparent); filter: blur(6px); }
+
+  .card {
+    position: absolute; width: 244px; aspect-ratio: 1.586; border-radius: 16px; overflow: hidden;
+    background:
+      radial-gradient(65% 90% at 12% 18%, rgba(234,211,156,.55) 0%, transparent 60%),
+      radial-gradient(55% 80% at 45% 55%, rgba(110,40,90,.55) 0%, transparent 70%),
+      radial-gradient(70% 100% at 92% 85%, rgba(185,40,70,.95) 0%, transparent 62%),
+      linear-gradient(135deg, #2a0710 0%, #160309 55%, #0a0104 100%);
+    box-shadow:
+      0 40px 60px -20px rgba(0,0,0,.9),
+      inset 0 1px 0 rgba(255,255,255,.22),
+      inset 0 0 0 1px rgba(255,255,255,.07);
+    transform-style: preserve-3d;
+  }
+  .card::after { /* glass sheen */
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(115deg, rgba(255,255,255,.14) 0%, transparent 32%, transparent 70%, rgba(255,255,255,.05) 100%);
+  }
+
+  /* front */
+  .front { left: 50%; top: 50%; z-index: 2; animation: floatFront 7s ease-in-out infinite; }
+  .wordmark { position: absolute; left: 20px; top: 18px; font-weight: 700; font-size: 30px; letter-spacing: -0.02em;
+    background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(234,211,156,.6));
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tier { position: absolute; right: 20px; top: 26px; font-size: 9px; font-weight: 600; letter-spacing: .4em; color: rgba(234,211,156,.85); }
+  .chip { position: absolute; left: 22px; top: 70px; width: 36px; height: 28px; border-radius: 6px;
+    background: linear-gradient(135deg, #f1dfae, #c9a45c 50%, #8a6a2f);
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.25); }
+  .chip::before { content: ""; position: absolute; inset: 0 33%; border-left: 1px solid rgba(0,0,0,.25); border-right: 1px solid rgba(0,0,0,.25); }
+  .chip::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0,0,0,.25); }
+  .front-name { position: absolute; left: 22px; bottom: 18px; font-size: 11px; font-weight: 500; letter-spacing: .22em; color: rgba(255,255,255,.8); text-transform: uppercase; }
+
+  /* back */
+  .back { left: 50%; top: 50%; z-index: 1; animation: floatBack 8s ease-in-out infinite; }
+  .stripe { position: absolute; left: 0; right: 0; top: 24px; height: 34px; background: linear-gradient(180deg, #050102, #1a0409); }
+  .num { position: absolute; left: 20px; bottom: 56px; font-size: 13px; letter-spacing: .18em; color: rgba(255,255,255,.75); font-variant-numeric: tabular-nums; }
+  .meta { position: absolute; left: 20px; bottom: 18px; display: flex; gap: 22px; font-size: 7px; letter-spacing: .2em; color: rgba(255,255,255,.45); text-transform: uppercase; }
+  .meta b { display: block; font-size: 10px; color: rgba(255,255,255,.8); letter-spacing: .1em; font-weight: 500; margin-top: 2px; }
+  .nfc { position: absolute; right: 20px; bottom: 36px; width: 22px; height: 22px; color: rgba(255,255,255,.8); }
+
+  @keyframes floatFront {
+    0%,100% { transform: translate(-70%, -98%) rotateX(14deg) rotateY(-18deg) rotateZ(-9deg); }
+    50%     { transform: translate(-70%, -104%) rotateX(10deg) rotateY(-12deg) rotateZ(-7deg); }
+  }
+  @keyframes floatBack {
+    0%,100% { transform: translate(-30%, -20%) rotateX(10deg) rotateY(22deg) rotateZ(8deg); }
+    50%     { transform: translate(-30%, -14%) rotateX(14deg) rotateY(16deg) rotateZ(10deg); }
+  }
+</style>
+</head>
+<body>
+<main class="screen">
+  <header class="topbar"><span class="monogram">VMS</span><span>Private Client</span></header>
+  <section class="greeting">
+    <p class="eyebrow">By invitation only</p>
+    <div class="rule"></div>
+    <h1>Welcome,<br><em>Valeria.</em></h1>
+    <p class="sub">Your VMS Black card has been issued.<br>There is only one in the world.</p>
+  </section>
+
+  <div class="stage">
+    <div class="floor"></div>
+    <div class="card back">
+      <div class="stripe"></div>
+      <div class="num">•••• •••• •••• 1225</div>
+      <div class="meta"><span>Valid thru<b>Forever</b></span><span>Limit<b>None</b></span></div>
+      <svg class="nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 7a7 7 0 0 1 0 10"/><path d="M11.5 4.5a11 11 0 0 1 0 15"/><path d="M15 2a15 15 0 0 1 0 20"/></svg>
+    </div>
+    <div class="card front">
+      <div class="wordmark">VMS</div>
+      <div class="tier">BLACK</div>
+      <div class="chip"></div>
+      <div class="front-name">Valeria</div>
+    </div>
+  </div>
+
+  <div class="cta-area">
+    <button class="cta" type="button">Activate my card</button>
+    <p class="fine">Exclusive privileges await upon activation.</p>
+  </div>
+</main>
+</body>
+</html>
