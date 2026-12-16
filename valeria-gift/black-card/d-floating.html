@@ -27,16 +27,30 @@
   .card {
     position: absolute; width: 244px; aspect-ratio: 1.586; border-radius: 16px; overflow: hidden;
     background:
-      /* quiet black metal: soft top sheen, faint warm corner */
-      radial-gradient(70% 60% at 55% 0%, rgba(255,255,255,.09) 0%, transparent 70%),
-      radial-gradient(50% 60% at 100% 100%, rgba(201,164,92,.10), transparent 70%),
-      linear-gradient(160deg, #1a1a1c 0%, #0b0b0c 50%, #030303 100%);
+      /* metal: hot spotlight + radial brushed swirl around it */
+      radial-gradient(34% 48% at 62% 22%, rgba(255,250,235,.22) 0%, rgba(255,255,255,.06) 45%, transparent 72%),
+      conic-gradient(from 0deg at 62% 22%,
+        rgba(255,255,255,.02) 0deg, rgba(255,255,255,.16) 20deg, rgba(255,255,255,.02) 45deg, rgba(234,211,156,.14) 75deg,
+        rgba(255,255,255,.015) 110deg, rgba(255,255,255,.13) 150deg, rgba(255,255,255,.02) 190deg, rgba(234,211,156,.08) 230deg,
+        rgba(255,255,255,.02) 270deg, rgba(255,255,255,.17) 310deg, rgba(255,255,255,.02) 345deg, rgba(255,255,255,.02) 360deg),
+      radial-gradient(55% 65% at 100% 100%, rgba(201,164,92,.12), transparent 70%),
+      linear-gradient(160deg, #19191b 0%, #0b0b0c 50%, #030303 100%);
     box-shadow:
       0 40px 60px -20px rgba(0,0,0,.9),
       inset 0 1px 0 rgba(255,255,255,.22),
       inset 0 0 0 1px rgba(255,255,255,.07);
     transform-style: preserve-3d;
   }
+  .card::before { /* metallic grain + glitter specks, brightest under the spotlight */
+    content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2.4' numOctaves='1' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .85 0 0 0 14 -10.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2.2' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .7 -.28'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 110px 110px, 80px 80px;
+    opacity: .55;
+    -webkit-mask-image: radial-gradient(85% 110% at 62% 22%, #000 0%, rgba(0,0,0,.45) 60%, rgba(0,0,0,.25) 100%);
+            mask-image: radial-gradient(85% 110% at 62% 22%, #000 0%, rgba(0,0,0,.45) 60%, rgba(0,0,0,.25) 100%);
+    animation: glint 4s ease-in-out infinite alternate;
+  }
+  @keyframes glint { from { opacity: .45; background-position: 0 0, 0 0; } to { opacity: .8; background-position: 3px 2px, 0 0; } }
   .card::after { /* glass sheen */
     content: ""; position: absolute; inset: 0;
     background: linear-gradient(115deg, rgba(255,255,255,.14) 0%, transparent 32%, transparent 70%, rgba(255,255,255,.05) 100%);
