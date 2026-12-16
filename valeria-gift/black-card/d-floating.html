@@ -42,15 +42,11 @@
     transform-style: preserve-3d;
   }
   .card::before { /* metallic grain + glitter specks, brightest under the spotlight */
-    content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+    content: ""; position: absolute; inset: 0; pointer-events: none;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2.4' numOctaves='1' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .85 0 0 0 14 -10.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2.2' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .7 -.28'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     background-size: 110px 110px, 80px 80px;
-    opacity: .55;
-    -webkit-mask-image: radial-gradient(85% 110% at 62% 22%, #000 0%, rgba(0,0,0,.45) 60%, rgba(0,0,0,.25) 100%);
-            mask-image: radial-gradient(85% 110% at 62% 22%, #000 0%, rgba(0,0,0,.45) 60%, rgba(0,0,0,.25) 100%);
-    animation: glint 4s ease-in-out infinite alternate;
+    opacity: .6;
   }
-  @keyframes glint { from { opacity: .45; background-position: 0 0, 0 0; } to { opacity: .8; background-position: 3px 2px, 0 0; } }
   .card::after { /* glass sheen */
     content: ""; position: absolute; inset: 0;
     background: linear-gradient(115deg, rgba(255,255,255,.14) 0%, transparent 32%, transparent 70%, rgba(255,255,255,.05) 100%);
