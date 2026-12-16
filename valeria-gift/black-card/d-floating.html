@@ -27,9 +27,11 @@
   .card {
     position: absolute; width: 244px; aspect-ratio: 1.586; border-radius: 16px; overflow: hidden;
     background:
-      radial-gradient(60% 80% at 10% 12%, rgba(234,211,156,.22) 0%, transparent 60%),
-      radial-gradient(60% 90% at 95% 95%, rgba(255,255,255,.28) 0%, transparent 60%),
-      linear-gradient(135deg, #1b1b1d 0%, #0a0a0b 50%, #000 100%);
+      /* faceted light planes, BBVA-style, hard diagonal edges */
+      linear-gradient(118deg, transparent 72%, rgba(234,211,156,.38) 72%, rgba(201,164,92,.12) 100%),
+      linear-gradient(118deg, transparent 52%, rgba(255,255,255,.16) 52%, rgba(255,255,255,.04) 80%, transparent 80%),
+      linear-gradient(62deg, transparent 62%, rgba(255,255,255,.07) 62%, transparent 92%),
+      linear-gradient(135deg, #141416 0%, #070708 55%, #000 100%);
     box-shadow:
       0 40px 60px -20px rgba(0,0,0,.9),
       inset 0 1px 0 rgba(255,255,255,.22),
