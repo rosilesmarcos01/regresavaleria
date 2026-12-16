@@ -7,7 +7,7 @@
 <title>BBVAL Black · Private Client</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="base.css">
 <style>
   .logo { font-family: "Outfit", var(--font-body); font-weight: 500; letter-spacing: 0.02em; display: inline-flex; align-items: baseline; line-height: 1; }
@@ -91,8 +91,8 @@
     50%     { transform: translate(-68%, -89%) rotateX(10deg) rotateY(-12deg) rotateZ(-7deg); }
   }
   @keyframes floatBack {
-    0%,100% { transform: translate(-32%, -18%) rotateX(10deg) rotateY(22deg) rotateZ(8deg); }
-    50%     { transform: translate(-32%, -13%) rotateX(14deg) rotateY(16deg) rotateZ(10deg); }
+    0%,100% { transform: translate(-32%, -26%) rotateX(10deg) rotateY(22deg) rotateZ(8deg); }
+    50%     { transform: translate(-32%, -21%) rotateX(14deg) rotateY(16deg) rotateZ(10deg); }
   }
 
   /* ---------- top bar ---------- */
@@ -141,23 +141,96 @@
   .slider.done .knob { background: #2a0710; color: var(--gold-light); }
   @keyframes shimmer { to { background-position: -200% 0; } }
   .fine { margin-top: 10px; }
+
+  /* ================= premium pass ================= */
+  :root { --font-serif: "Instrument Serif", "Cormorant Garamond", Georgia, serif; --font-ui: "Inter Tight", "Inter", system-ui, sans-serif; }
+  body {
+    font-family: var(--font-ui);
+    background:
+      radial-gradient(70% 38% at 50% 54%, rgba(122,22,48,.55) 0%, rgba(60,10,24,.25) 45%, transparent 75%),
+      radial-gradient(120% 60% at 50% -10%, rgba(74,14,30,.55) 0%, transparent 60%),
+      #070304;
+  }
+  body::after { /* film grain over everything = depth, kills the flat-HTML look */
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50; opacity: .07;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
+  body::before { /* vignette */
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 49;
+    background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(0,0,0,.65) 100%); }
+  .screen { padding-left: 26px; padding-right: 26px; }
+
+  /* top bar */
+  .logo-img { height: 15px; opacity: .95; }
+  .avatar { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; position: relative;
+    background: radial-gradient(circle at 30% 25%, #2a1218, #0d0507); }
+  .avatar::before { content: ""; position: absolute; inset: -1px; border-radius: 50%; padding: 1px;
+    background: conic-gradient(from 210deg, #ead39c, #8a6a2f, #fff3cf, #8a6a2f, #ead39c);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+  .avatar span { font-family: var(--font-serif); font-style: italic; font-size: 17px; color: var(--gold-light); }
+
+  /* greeting */
+  .hello { margin-top: 22px; text-align: left; }
+  .kicker { display: flex; align-items: center; gap: 10px; font-size: 10px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: rgba(234,211,156,.75); }
+  .kicker i { width: 18px; height: 1px; background: linear-gradient(90deg, transparent, rgba(234,211,156,.8), transparent); }
+  .hello h1 { margin-top: 14px; font-family: var(--font-serif); font-weight: 400; font-size: 40px; line-height: .98; letter-spacing: -0.015em; color: #f6efe6; }
+  .hello h1 em { font-style: italic;
+    background: linear-gradient(100deg, #b8914c 0%, #f5e4b5 30%, #c9a45c 55%, #fff1c8 75%, #a8803a 100%) 0 0 / 220% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent; animation: goldsweep 6s ease-in-out infinite; padding-right: 4px; }
+  .hello .sub { margin-top: 12px; font-size: 13.5px; font-weight: 300; letter-spacing: .01em; color: rgba(246,239,230,.55); }
+  @keyframes goldsweep { 0%,100% { background-position: 0 0; } 50% { background-position: 100% 0; } }
+
+  /* hero stage */
+  .stage { min-height: 262px; }
+  .glow { position: absolute; left: 50%; top: 52%; width: 120%; height: 70%; transform: translate(-50%,-50%);
+    background: radial-gradient(closest-side, rgba(150,28,60,.45), rgba(90,18,38,.15) 55%, transparent); filter: blur(10px); pointer-events: none; }
+  .floor { bottom: 2%; width: 78%; height: 26px; background: radial-gradient(closest-side, rgba(0,0,0,.9), transparent); filter: blur(8px); }
+  .rig { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.2,.8,.2,1);
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); animation: rise 1.4s .25s cubic-bezier(.2,.8,.2,1) both; }
+  .card { box-shadow: 0 50px 70px -28px rgba(0,0,0,.95), 0 18px 30px -18px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.18), inset 0 0 0 1px rgba(255,255,255,.06); }
+  .front.photo::after { /* one slow light sweep across the metal */
+    background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.16) 47%, rgba(255,255,255,.04) 52%, transparent 60%) -150% 0 / 250% 100% no-repeat;
+    animation: sweep 7s 1.6s ease-in-out infinite; }
+  @keyframes sweep { 0% { background-position: -150% 0; } 35%, 100% { background-position: 150% 0; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(40px) rotateX(18deg); filter: blur(6px); } to { opacity: 1; filter: blur(0); } }
+
+  /* stats: hairlines instead of boxes */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); padding: 12px 0 14px; border-top: 1px solid rgba(255,255,255,.07); animation: fade 1s .7s ease both; }
+  .stats div { padding-left: 14px; }
+  .stats div:first-child { padding-left: 0; }
+  .stats div + div { border-left: 1px solid rgba(255,255,255,.07); }
+  .stats small { display: block; font-size: 9px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: rgba(246,239,230,.4); }
+  .stats b { display: block; margin-top: 6px; font-family: var(--font-serif); font-weight: 400; font-size: 22px; line-height: 1; color: #f6efe6; font-variant-numeric: lining-nums; }
+
+  /* slider, refined */
+  .slider { margin-top: 2px; height: 58px; border: 0; background: rgba(255,255,255,.035);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.06), inset 0 0 0 1px rgba(255,255,255,.06); }
+  .slider::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+    background: linear-gradient(90deg, rgba(234,211,156,.7), rgba(234,211,156,.08) 60%, rgba(234,211,156,.25));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+  .slider-text { font-family: var(--font-ui); font-size: 11px; font-weight: 500; letter-spacing: .3em; padding-left: 30px; }
+  .knob { width: 50px; height: 50px; background: radial-gradient(circle at 35% 30%, #fff3cf, #d9b56c 45%, #9c7634 100%);
+    box-shadow: 0 8px 22px -6px rgba(201,164,92,.7), inset 0 1px 1px rgba(255,255,255,.7), inset 0 -2px 4px rgba(90,60,20,.4); }
+  .knob svg { width: 18px; height: 18px; }
+  .fine { font-size: 10px; letter-spacing: .06em; color: rgba(246,239,230,.32); }
 </style>
 </head>
 <body>
 <main class="screen">
   <header class="topbar">
     <img class="logo-img" src="img/logo-bbval.png" alt="BBVAL">
-    <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private client</span>
+    <div class="avatar" aria-label="Valeria"><span>V</span></div>
   </header>
 
   <section class="hello">
-    <p class="eyebrow"><span class="dot"></span>Invitation &middot; N&ordm; 001</p>
-    <h1><span id="greet">Good evening</span>,<br><em>Valeria.</em></h1>
-    <p class="sub">Your Black card is ready. Only one exists.</p>
+    <p class="kicker">BBVAL Black <i></i> Private invitation</p>
+    <h1><span id="greet">Good evening</span>,<br><em>Valeria</em></h1>
+    <p class="sub">Your card has been issued. There is only one.</p>
   </section>
 
-  <div class="stage">
+  <div class="stage" id="stage">
+    <div class="glow"></div>
     <div class="floor"></div>
+    <div class="rig" id="rig">
     <div class="card back">
       <div class="stripe"></div>
       <div class="num">•••• •••• •••• 1225</div>
@@ -212,10 +285,11 @@
     </div>
   </div>
 
-  <section class="perks" aria-label="Card privileges">
-    <div class="chip-perk"><b>&infin;</b><span>No limit</span></div>
-    <div class="chip-perk"><b>24/7</b><span>Concierge</span></div>
-    <div class="chip-perk"><b>N&ordm;&nbsp;1</b><span>Of one</span></div>
+    </div>
+  <section class="stats" aria-label="Card privileges">
+    <div><small>Limit</small><b>&infin;</b></div>
+    <div><small>Concierge</small><b>24/7</b></div>
+    <div><small>Member</small><b>N&ordm; 001</b></div>
   </section>
 
   <div class="slider" id="slider" role="button" aria-label="Slide to activate your card">
@@ -229,6 +303,14 @@
   // greeting by her local time
   const h = new Date().getHours();
   document.getElementById('greet').textContent = h < 12 ? 'Good morning' : h < 19 ? 'Good afternoon' : 'Good evening';
+
+  // card follows her finger / mouse a little (feels physical)
+  const stage = document.getElementById('stage'), rig = document.getElementById('rig');
+  const tilt = (cx, cy) => { const r = stage.getBoundingClientRect();
+    const dx = (cx - r.left) / r.width - .5, dy = (cy - r.top) / r.height - .5;
+    rig.style.setProperty('--ry', (dx * 16).toFixed(2) + 'deg'); rig.style.setProperty('--rx', (-dy * 12).toFixed(2) + 'deg'); };
+  stage.addEventListener('pointermove', e => tilt(e.clientX, e.clientY));
+  stage.addEventListener('pointerleave', () => { rig.style.setProperty('--ry', '0deg'); rig.style.setProperty('--rx', '0deg'); });
 
   // slide-to-activate
   const slider = document.getElementById('slider'), knob = document.getElementById('knob');
