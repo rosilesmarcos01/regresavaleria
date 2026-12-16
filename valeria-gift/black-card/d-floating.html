@@ -7,9 +7,13 @@
 <title>BBVAL Black · Private Client</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="base.css">
 <style>
+  .logo { font-family: "Outfit", var(--font-body); font-weight: 500; letter-spacing: 0.02em; display: inline-flex; align-items: baseline; line-height: 1; }
+  .logo .lam { height: 0.7em; width: 0.62em; margin: 0 0.04em; overflow: visible; }
+  .monogram { font-size: 22px; letter-spacing: 0; color: var(--white); }
+
   body {
     background:
       radial-gradient(80% 45% at 50% 52%, rgba(122,26,51,.55) 0%, transparent 70%),
@@ -39,9 +43,7 @@
 
   /* front */
   .front { left: 50%; top: 50%; z-index: 2; animation: floatFront 7s ease-in-out infinite; }
-  .wordmark { position: absolute; left: 20px; top: 18px; font-weight: 700; font-size: 30px; letter-spacing: -0.02em;
-    background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(234,211,156,.6));
-    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .wordmark { position: absolute; left: 20px; top: 18px; font-size: 32px; color: rgba(255,255,255,.92); text-shadow: 0 1px 1px rgba(0,0,0,.4); }
   .tier { position: absolute; right: 20px; top: 26px; font-size: 9px; font-weight: 600; letter-spacing: .4em; color: rgba(234,211,156,.85); }
   .chip { position: absolute; left: 22px; top: 70px; width: 36px; height: 28px; border-radius: 6px;
     background: linear-gradient(135deg, #f1dfae, #c9a45c 50%, #8a6a2f);
@@ -70,7 +72,7 @@
 </head>
 <body>
 <main class="screen">
-  <header class="topbar"><span class="monogram">BBVAL</span><span>Private Client</span></header>
+  <header class="topbar"><span class="monogram"><span class="logo">BBV<svg class="lam" viewBox="0 0 62 72" aria-hidden="true"><polygon points="0,72 26,0 36,0 62,72 51,72 31,16 11,72" fill="currentColor"/></svg>L</span></span><span>Private Client</span></header>
   <section class="greeting">
     <p class="eyebrow">By invitation only</p>
     <div class="rule"></div>
@@ -87,7 +89,7 @@
       <svg class="nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 7a7 7 0 0 1 0 10"/><path d="M11.5 4.5a11 11 0 0 1 0 15"/><path d="M15 2a15 15 0 0 1 0 20"/></svg>
     </div>
     <div class="card front">
-      <div class="wordmark">BBVAL</div>
+      <div class="wordmark"><span class="logo">BBV<svg class="lam" viewBox="0 0 62 72" aria-hidden="true"><polygon points="0,72 26,0 36,0 62,72 51,72 31,16 11,72" fill="currentColor"/></svg>L</span></div>
       <div class="tier">BLACK</div>
       <div class="chip"></div>
       <div class="front-name">Valeria</div>
