@@ -263,6 +263,14 @@
   .fin .letter { font-size: 20px; }
 
   .tabs { background: rgba(10,8,8,.78); box-shadow: inset 0 1px 0 rgba(255,255,255,.07), inset 0 0 0 1px rgba(255,255,255,.05), 0 20px 40px rgba(0,0,0,.7); }
+
+  /* ================= v3: no background patterns ================= */
+  .rosette, .pass::before, .receipt::before, .ben-card::before, .pad::before { display: none !important; }
+  .pass { background:
+      radial-gradient(70% 90% at 90% -10%, rgba(255,250,235,.10), transparent 60%),
+      linear-gradient(165deg, #1a1918 0%, #0b0b0b 55%, #030303 100%); }
+  .ben-card { background: radial-gradient(90% 130% at 100% 0%, rgba(234,211,156,.16), transparent 60%), linear-gradient(160deg, #191715, #070606); }
+  .reveal-photo { background: radial-gradient(40% 50% at 50% 42%, rgba(234,211,156,.18), transparent 70%), #050404; }
 </style>
 </head>
 <body>
@@ -301,7 +309,6 @@
 <main class="screen" data-screen="activated">
   <header class="topbar center"><img class="logo-img" src="img/logo-bbval.png" alt="BBVAL"></header>
   <div class="done-stage">
-    <div class="rosette spin"></div>
     <div class="glow"></div>
     <div class="done-card"><div class="card-art sweep"></div></div>
   </div>
@@ -386,7 +393,7 @@
   <!-- step B: the reveal -->
   <div id="perkReveal" style="display:none">
     <div class="reveal-photo"><div class="img" id="pImg"></div>
-      <div class="ph" id="pPh"><div class="rosette spin"></div><div><div class="emblem" id="pEmblem"></div><p>BBVAL Black · Private perk</p></div></div>
+      <div class="ph" id="pPh"><div><div class="emblem" id="pEmblem"></div><p>BBVAL Black · Private perk</p></div></div>
     </div>
     <section class="reveal-body">
       <span class="badge"><i></i><span id="pTag">Perk 1 of 4</span></span>
@@ -446,7 +453,6 @@
 <main class="screen" data-screen="member">
   <header class="topbar center"><img class="logo-img" src="img/logo-bbval.png" alt="BBVAL"></header>
   <section class="fin" style="position:relative">
-    <div class="rosette spin"></div>
     <div style="position:relative"><div class="glow"></div><div class="card-art sweep"></div></div>
     <div class="since">
       <span class="label">Member since</span>
