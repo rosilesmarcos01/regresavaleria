@@ -15,6 +15,11 @@ fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
 fs.cpSync(src, dist, { recursive: true });
 
+// BBVAL Black Card gift app -> /bbval/ (welcome screen is the entry point).
+const bbval = path.join(dist, "bbval");
+fs.cpSync(path.join(root, "black-card"), bbval, { recursive: true });
+fs.copyFileSync(path.join(bbval, "d-floating.html"), path.join(bbval, "index.html"));
+
 const { SUPABASE_URL, SUPABASE_ANON_KEY, APP_PASSWORD } = process.env;
 
 if (SUPABASE_URL && SUPABASE_ANON_KEY && APP_PASSWORD) {

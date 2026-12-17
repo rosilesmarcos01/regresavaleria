@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BBVAL invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+  /* 5 x 7 in trim + 0.125 in bleed each side = 5.25 x 7.25 in */
+  @page { size: 5.25in 7.25in; margin: 0; }
+  :root {
+    --gold: #c9a45c; --gold-light: #ead39c; --gold-dark: #8a6a2f;
+    --ink: #f6efe6; --muted: rgba(246,239,230,.62); --faint: rgba(246,239,230,.4);
+    --ivory: #efe6d6;
+    --serif: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
+    --ui: "Inter Tight", system-ui, sans-serif;
+    --foil: linear-gradient(100deg, #8a6a2f 0%, #e9d29a 28%, #b8914a 48%, #f3e2b4 66%, #9c7a3a 100%);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 5.25in; height: 7.25in; background: #070606; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-family: var(--ui); color: var(--ink); }
+
+  .sheet { position: relative; width: 5.25in; height: 7.25in; overflow: hidden;
+    background:
+      radial-gradient(80% 45% at 50% 30%, rgba(80,22,34,.55) 0%, transparent 70%),
+      radial-gradient(60% 30% at 50% 100%, rgba(201,164,92,.10) 0%, transparent 70%),
+      linear-gradient(180deg, #0d0a0b 0%, #070606 100%);
+  }
+  /* engraved rosette behind the card */
+  .rosette { position: absolute; left: 50%; top: 3.05in; width: 4.3in; height: 4.4in; transform: translate(-50%,-50%);
+    opacity: .22; -webkit-mask: radial-gradient(closest-side, transparent 38%, #000 70%); mask: radial-gradient(closest-side, transparent 38%, #000 70%); background: url(../black-card/img/guilloche-rosette.svg) center/contain no-repeat; }
+  .band { position: absolute; left: 0; right: 0; bottom: 0; height: 1.5in; opacity: .16;
+    background: url(../black-card/img/guilloche-band.svg) center bottom/cover no-repeat;
+    -webkit-mask: linear-gradient(180deg, transparent, #000 60%); mask: linear-gradient(180deg, transparent, #000 60%); }
+
+  /* double gold frame, inside the safe zone (trim is 0.125in in) */
+  .frame { position: absolute; inset: calc(0.125in + 0.2in); border: 0.6pt solid rgba(201,164,92,.75); }
+  .frame::after { content: ""; position: absolute; inset: 3.5pt; border: 0.35pt solid rgba(201,164,92,.38); }
+  .corner { position: absolute; width: 9pt; height: 9pt; background: #0b0909; }
+  .corner::before { content: "◆"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 6pt; color: var(--gold); }
+  .tl { top: -4.5pt; left: -4.5pt; } .tr { top: -4.5pt; right: -4.5pt; } .bl { bottom: -4.5pt; left: -4.5pt; } .br { bottom: -4.5pt; right: -4.5pt; }
+
+  .content { position: absolute; inset: calc(0.125in + 0.42in) calc(0.125in + 0.42in); display: flex; flex-direction: column; align-items: center; text-align: center; }
+
+  .logo { height: 15pt; filter: brightness(1.05); }
+  .eyebrow { margin-top: 9pt; font-size: 5.6pt; letter-spacing: .42em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 7pt; }
+  .eyebrow::before, .eyebrow::after { content: ""; width: 16pt; height: .5pt; background: var(--gold); opacity: .7; }
+
+  h1 { margin-top: 12pt; font-family: var(--serif); font-weight: 400; font-size: 25pt; line-height: 1.0; letter-spacing: -.01em; }
+  h1 em { font-style: italic; background: var(--foil); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lede { margin-top: 8pt; max-width: 3.3in; font-size: 7.4pt; line-height: 1.55; color: var(--muted); font-weight: 300; }
+
+  .cardwrap { position: relative; margin-top: 13pt; width: 2.45in; height: 1.545in; perspective: 900px; }
+  .cardwrap::before { content: ""; position: absolute; inset: 12% 6% -14% 6%; background: radial-gradient(closest-side, rgba(234,211,156,.22), transparent); filter: blur(10px); }
+  .card { position: absolute; inset: 0; border-radius: 9pt; background: url(../black-card/img/card-front.jpg) center/cover;
+    transform: rotateX(8deg) rotateZ(-4deg);
+    box-shadow: 0 14px 22px -10px rgba(0,0,0,.9), 0 0 0 .5pt rgba(255,255,255,.12), inset 0 .6pt 0 rgba(255,255,255,.18); }
+  .card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.12) 45%, transparent 58%); }
+
+  .terms { margin-top: 18pt; width: 3.4in; display: grid; grid-template-columns: repeat(3, 1fr); border-top: .5pt solid rgba(201,164,92,.35); border-bottom: .5pt solid rgba(201,164,92,.35); }
+  .terms div { padding: 5pt 0 5.5pt; }
+  .terms div + div { border-left: .5pt solid rgba(201,164,92,.22); }
+  .terms span { display: block; font-size: 4.8pt; letter-spacing: .32em; text-transform: uppercase; color: var(--faint); }
+  .terms b { display: block; margin-top: 3pt; font-family: var(--serif); font-weight: 400; font-size: 11.5pt; color: var(--ink); }
+
+  .activate { margin-top: auto; margin-bottom: 2pt; width: 3.6in; display: flex; align-items: center; gap: 13pt; text-align: left; }
+  .plate { flex: none; padding: 5.5pt; border-radius: 4pt; background: linear-gradient(160deg, #f4ecdd, #e6d9c1);
+    box-shadow: 0 0 0 .6pt var(--gold), 0 0 0 2.4pt #0b0909, 0 0 0 2.9pt rgba(201,164,92,.5); }
+  .plate img { display: block; width: 0.98in; height: 0.98in; }
+  .act-k { font-size: 5pt; letter-spacing: .38em; text-transform: uppercase; color: var(--gold); }
+  .act-h { margin-top: 4pt; font-family: var(--serif); font-size: 15.5pt; line-height: 1.05; }
+  .act-h em { font-style: italic; color: var(--gold-light); }
+  .act-p { margin-top: 5pt; font-size: 6.4pt; line-height: 1.5; color: var(--muted); font-weight: 300; }
+  .act-url { margin-top: 5pt; font-size: 5.4pt; letter-spacing: .12em; color: var(--faint); }
+
+  .fine { margin-top: 11pt; font-size: 4.6pt; line-height: 1.6; letter-spacing: .06em; color: rgba(246,239,230,.34); max-width: 3.6in; }
+  .fine b { font-weight: 500; color: rgba(201,164,92,.7); letter-spacing: .28em; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="rosette"></div>
+  <div class="band"></div>
+  <div class="frame"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i></div>
+
+  <div class="content">
+    <img class="logo" src="../black-card/img/logo-bbval.png" alt="BBVAL">
+    <div class="eyebrow">Private banking · by invitation</div>
+
+    <h1>Valeria, you have<br>been <em>selected.</em></h1>
+    <p class="lede">While you were away, the Board met. The Board is one man and one very judgmental cat. The vote was unanimous: you are approved for the BBVAL Black Card.</p>
+
+    <div class="cardwrap"><div class="card"></div></div>
+
+    <div class="terms">
+      <div><span>Credit limit</span><b>None</b></div>
+      <div><span>Annual fee</span><b>Waived</b></div>
+      <div><span>Member</span><b>Nº 001</b></div>
+    </div>
+
+    <div class="activate">
+      <div class="plate"><img src="assets/qr.svg" alt=""></div>
+      <div>
+        <div class="act-k">Scan to activate</div>
+        <div class="act-h">Your card is <em>waiting.</em></div>
+        <p class="act-p">Open your phone camera, point it here, and claim what's yours. Your personal concierge has been briefed.</p>
+        <div class="act-url">regresavaleria.com/bbval</div>
+      </div>
+    </div>
+
+    <p class="fine"><b>Terms</b>&nbsp; Non-transferable. Valid for Valeria only. Payments accepted in kisses. Perks unlock over time; patience is part of the benefit. Issued December 2026.</p>
+  </div>
+</div>
+</body>
+</html>
