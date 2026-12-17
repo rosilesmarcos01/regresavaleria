@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070304">
+<title>BBVAL Black · Private Client</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+  /* ---------- 1. activate (sign) ---------- */
+  .act-card { position: relative; margin: 26px auto 0; width: 78%; }
+  .act-card .card-art { transform: perspective(900px) rotateX(8deg); filter: saturate(.9) brightness(.8); }
+  .act-card .locked { position: absolute; right: -8px; top: -10px; }
+  .sign-wrap { margin-top: 22px; }
+  .pad { position: relative; margin-top: 12px; height: 150px; border-radius: 18px; background: rgba(0,0,0,.35);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); touch-action: none; overflow: hidden; }
+  .pad canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pad .base { position: absolute; left: 20px; right: 20px; bottom: 34px; border-top: 1px dashed rgba(201,164,92,.35); pointer-events: none; }
+  .pad .x { position: absolute; left: 20px; bottom: 40px; font-family: var(--serif); font-size: 20px; color: rgba(201,164,92,.6); pointer-events: none; }
+  .pad .hint { position: absolute; inset: 0; display: grid; place-items: center; padding-bottom: 20px; font-size: 13px; color: var(--faint); pointer-events: none; transition: opacity .3s; }
+  .pad.signed .hint { opacity: 0; }
+  .pad-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+  .pad-meta .label { letter-spacing: .14em; }
+
+  /* ---------- 2. activated ---------- */
+  .done-stage { position: relative; flex: 1; display: grid; place-items: center; min-height: 300px; }
+  .done-card { position: relative; width: 86%; animation: lift 1.2s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes lift { from { opacity: 0; transform: translateY(30px) scale(.94); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+  .seal { width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 50%; display: grid; place-items: center; position: relative;
+    background: radial-gradient(circle at 35% 30%, #fff3cf, #d9b56c 45%, #9c7634 100%); color: var(--night);
+    box-shadow: 0 10px 30px -8px rgba(201,164,92,.7), inset 0 1px 1px rgba(255,255,255,.7); animation: pop .7s .9s cubic-bezier(.2,1.4,.4,1) both; }
+  .seal svg { width: 28px; height: 28px; }
+  .seal::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 1px solid rgba(201,164,92,.4); animation: ring 2s 1.2s ease-out infinite; }
+  @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+  @keyframes ring { from { transform: scale(.9); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+  .done-copy { text-align: center; animation: fade .8s 1.1s ease both; }
+  .done-copy h1 { font-size: 38px; }
+  .member-no { display: flex; justify-content: center; gap: 22px; margin: 22px 0 26px; }
+  .member-no div { text-align: center; }
+  .member-no b { display: block; margin-top: 6px; font-family: var(--serif); font-weight: 400; font-size: 22px; }
+
+  /* ---------- 3. wallet ---------- */
+  .w-head { margin-top: 18px; display: flex; align-items: flex-end; justify-content: space-between; }
+  .w-head h1 { font-size: 30px; }
+  .mini { position: relative; margin-top: 18px; }
+  .balance { display: grid; grid-template-columns: 1fr 1fr; margin-top: 16px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .balance div + div { padding-left: 16px; border-left: 1px solid var(--line); }
+  .balance b { display: block; margin-top: 6px; font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1; }
+  .balance b.inf { font-size: 38px; line-height: .8; color: var(--gold-light); }
+  .balance small { display: block; margin-top: 4px; font-size: 11.5px; color: var(--faint); }
+  .sec { display: flex; align-items: baseline; justify-content: space-between; margin: 24px 0 12px; }
+  .sec h3 { font-family: var(--serif); font-weight: 400; font-size: 22px; }
+  .sec span { font-size: 12px; color: var(--faint); }
+
+  /* Wallet-style stacked passes */
+  .passes { position: relative; }
+  .pass { position: relative; display: block; width: 100%; text-align: left; border: 0; cursor: pointer; color: var(--ink); font-family: var(--ui);
+    height: 150px; margin-top: -86px; padding: 16px 18px; border-radius: 18px; overflow: hidden;
+    background: linear-gradient(160deg, #1b1a1c 0%, #0c0c0d 55%, #050505 100%);
+    box-shadow: 0 -10px 24px -8px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.14), inset 0 0 0 1px rgba(255,255,255,.06);
+    transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+  .pass:first-child { margin-top: 0; }
+  .pass:active { transform: translateY(-4px); }
+  .pass::before { content: ""; position: absolute; right: -40px; top: -60px; width: 200px; height: 200px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(201,164,92,.14), transparent); }
+  .pass .top { position: absolute; left: 18px; right: 18px; top: 16px; display: flex; align-items: center; justify-content: space-between; }
+  .pass .who { display: flex; align-items: center; gap: 10px; }
+  .pass .ico { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: rgba(201,164,92,.12); border: 1px solid rgba(201,164,92,.25); }
+  .pass .ico svg { width: 16px; height: 16px; fill: none; stroke: var(--gold-light); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .pass .name { font-size: 14px; font-weight: 500; }
+  .pass .tag { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--faint); margin-top: 2px; }
+  .pass .bottom { position: absolute; left: 18px; right: 18px; bottom: 16px; display: flex; justify-content: space-between; align-items: flex-end; }
+  .pass .bottom b { display: block; font-family: var(--serif); font-weight: 400; font-size: 20px; margin-top: 4px; }
+  .pass .bottom .r { text-align: right; }
+  .pass.locked .name { color: var(--muted); }
+  .pass.locked .ico { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.08); }
+  .pass.locked .ico svg { stroke: var(--faint); }
+  .pass .cd { font-variant-numeric: tabular-nums; }
+  .pass.new { box-shadow: 0 -10px 24px -8px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.2), inset 0 0 0 1px rgba(201,164,92,.45); }
+
+  .tx { list-style: none; }
+  .tx li { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.06); }
+  .tx li:first-child { border-top: 0; }
+  .tx p { font-size: 14px; }
+  .tx small { display: block; margin-top: 3px; font-size: 12px; color: var(--faint); }
+  .tx b { font-weight: 500; font-size: 14px; font-variant-numeric: tabular-nums; text-align: right; }
+  .tx b.gold { color: var(--gold-light); }
+
+  /* ---------- 4. perk: statement, then reveal ---------- */
+  .stmt { margin-top: 30px; animation: fade .8s ease both; }
+  .stmt .when { display: flex; align-items: center; gap: 8px; }
+  .stmt .when i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(201,164,92,.18); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(201,164,92,0); } }
+  .receipt { margin-top: 18px; padding: 20px 18px 18px; border-radius: 18px; background: var(--ivory); color: var(--night); position: relative;
+    box-shadow: 0 30px 50px -20px rgba(0,0,0,.9); font-family: "JetBrains Mono", ui-monospace, monospace; }
+  .receipt .r-logo { height: 11px; filter: invert(1); opacity: .85; }
+  .receipt .r-row { display: flex; justify-content: space-between; font-size: 11.5px; line-height: 1.7; }
+  .receipt .r-row span:first-child { opacity: .55; }
+  .receipt hr { border: 0; border-top: 1px dashed rgba(26,10,14,.3); margin: 12px 0; }
+  .receipt .merchant { font-size: 14px; font-weight: 500; line-height: 1.4; letter-spacing: .02em; }
+  .receipt .amt { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; }
+  .receipt .amt b { font-family: var(--serif); font-weight: 400; font-size: 34px; letter-spacing: -.01em; }
+  .receipt .status { margin-top: 10px; display: inline-flex; gap: 6px; align-items: center; padding: 4px 9px; border-radius: 999px; font-size: 10.5px; background: rgba(26,10,14,.08); }
+
+  .hold { position: relative; overflow: hidden; }
+  .hold .fill { position: absolute; inset: 0; transform-origin: left; transform: scaleX(0); background: rgba(201,164,92,.55); }
+  .hold span { position: relative; }
+
+  .reveal-photo { position: relative; margin: 18px -26px 0; height: 300px; overflow: hidden;
+    -webkit-mask: linear-gradient(180deg, #000 70%, transparent); mask: linear-gradient(180deg, #000 70%, transparent); }
+  .reveal-photo .img { position: absolute; inset: 0; background-size: cover; background-position: center; animation: zoom 6s ease-out both; }
+  @keyframes zoom { from { transform: scale(1.12); filter: blur(10px) brightness(.4); } 30% { filter: none; } to { transform: scale(1); } }
+  .reveal-photo .ph { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: var(--faint); font-size: 12px; }
+  .reveal-photo .ph svg { width: 56px; height: 56px; fill: none; stroke: var(--gold); stroke-width: 1; margin-bottom: 8px; }
+  .reveal-body { margin-top: -40px; position: relative; animation: fade .8s .5s ease both; }
+  .reveal-body h1 { margin-top: 8px; font-size: 34px; }
+  .note { margin-top: 16px; font-family: var(--serif); font-style: italic; font-size: 19px; line-height: 1.4; color: rgba(246,239,230,.85); }
+  .note .sig { display: block; margin-top: 10px; font-size: 22px; color: var(--gold-light); }
+  .redeem { margin-top: 18px; }
+
+  /* ---------- 5. benefits ---------- */
+  .ben-card { margin-top: 18px; padding: 18px; border-radius: 20px; position: relative; overflow: hidden;
+    background: linear-gradient(150deg, rgba(201,164,92,.16), rgba(201,164,92,.03) 60%); border: 1px solid rgba(201,164,92,.25); }
+  .ben-card .label { color: rgba(234,211,156,.7); }
+  .ben-card b { display: block; margin-top: 8px; font-family: var(--serif); font-weight: 400; font-size: 44px; line-height: .9; color: var(--gold-light); }
+  .ben-card p { margin-top: 8px; font-size: 13.5px; color: var(--muted); }
+  .concierge { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 12px; margin-top: 12px; }
+  .concierge .avatar { width: 52px; height: 52px; }
+  .concierge .avatar span { font-size: 24px; }
+  .concierge p { font-size: 15px; font-weight: 500; }
+  .concierge small { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 12px; color: var(--muted); }
+  .concierge small i { width: 6px; height: 6px; border-radius: 50%; background: #6fcf8f; }
+  .concierge .icon-btn { width: 44px; height: 44px; background: var(--ivory); color: var(--night); box-shadow: none; }
+  .concierge .icon-btn svg { width: 18px; height: 18px; }
+
+  /* ---------- 6. member since ---------- */
+  .fin { flex: 1; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+  .fin .card-art { width: 84%; margin: 0 auto; }
+  .fin .since { margin-top: 30px; }
+  .fin .since b { display: block; margin-top: 6px; font-family: var(--serif); font-weight: 400; font-size: 64px; line-height: 1; color: var(--gold-light); letter-spacing: -.02em; }
+  .fin .letter { margin: 22px auto 0; max-width: 320px; font-family: var(--serif); font-style: italic; font-size: 19px; line-height: 1.45; color: rgba(246,239,230,.85); }
+  .fin .sig { margin-top: 14px; font-family: var(--serif); font-style: italic; font-size: 24px; color: var(--gold-light); }
+
+  /* prototype-only screen switcher (hidden in the real gift) */
+  .proto { position: fixed; left: 50%; top: 8px; transform: translateX(-50%); z-index: 60; display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(0,0,0,.6); }
+  .proto a { font: 500 10px var(--ui); color: var(--faint); text-decoration: none; padding: 4px 7px; border-radius: 999px; }
+  .proto a.on { background: var(--ivory); color: var(--night); }
+  .hide-proto .proto { display: none; }
+</style>
+</head>
+<body>
+
+<!-- ================= 1. ACTIVATE ================= -->
+<main class="screen" data-screen="activate">
+  <header class="topbar center"><img class="logo-img" src="img/logo-bbval.png" alt="BBVAL"></header>
+  <section style="margin-top:22px">
+    <p class="kicker">Step 1 of 1</p>
+    <h1 style="margin-top:6px">Sign to <em>activate</em></h1>
+    <p class="sub">Every Black card needs its owner's signature. Yours is the only one we'll accept.</p>
+  </section>
+  <div class="act-card">
+    <div class="glow"></div>
+    <div class="card-art"></div>
+    <span class="badge grey locked"><i></i>Inactive</span>
+  </div>
+  <div style="flex:1"></div>
+  <section class="sign-wrap">
+    <div class="pad" id="pad">
+      <canvas id="padCanvas"></canvas>
+      <span class="x">×</span><span class="base"></span>
+      <span class="hint">Sign here with your finger</span>
+    </div>
+    <div class="pad-meta">
+      <span class="label">Valeria · Cardholder</span>
+      <button class="link" id="clearPad">Clear</button>
+    </div>
+    <button class="btn" id="activateBtn" disabled style="margin-top:16px">Activate card</button>
+    <p class="fine">By signing you agree to be spoiled with no spending limit.</p>
+  </section>
+</main>
+
+<!-- ================= 2. ACTIVATED ================= -->
+<main class="screen" data-screen="activated">
+  <header class="topbar center"><img class="logo-img" src="img/logo-bbval.png" alt="BBVAL"></header>
+  <div class="done-stage">
+    <div class="glow"></div>
+    <div class="done-card"><div class="card-art sweep"></div></div>
+  </div>
+  <section class="done-copy">
+    <div class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+    <h1>Card <em>activated</em></h1>
+    <p class="sub">Welcome to BBVAL Black, Valeria.<br>Your perks are already waiting.</p>
+    <div class="member-no">
+      <div><span class="label">Member</span><b>Nº 001</b></div>
+      <div><span class="label">Tier</span><b>Infinite</b></div>
+      <div><span class="label">Limit</span><b>None</b></div>
+    </div>
+    <button class="btn" data-go="wallet">Open my wallet</button>
+  </section>
+</main>
+
+<!-- ================= 3. WALLET ================= -->
+<main class="screen" data-screen="wallet">
+  <header class="topbar">
+    <img class="logo-img" src="img/logo-bbval.png" alt="BBVAL">
+    <div class="avatar"><span>V</span></div>
+  </header>
+  <section class="w-head">
+    <div><p class="kicker" id="wGreet">Good evening</p><h1 style="margin-top:4px">Valeria</h1></div>
+    <span class="badge"><i></i>Black Infinite</span>
+  </section>
+  <div class="mini"><div class="card-art"></div></div>
+  <section class="balance">
+    <div><span class="label">Available credit</span><b class="inf">∞</b><small>Redeemable only with Marcos</small></div>
+    <div><span class="label">Rewards</span><b id="pts">1,225</b><small>Points · never expire</small></div>
+  </section>
+
+  <div class="sec"><h3>Your perks</h3><span id="perkCount">1 of 4 unlocked</span></div>
+  <div class="passes" id="passes"></div>
+
+  <div class="sec"><h3>Recent activity</h3><span>Dec 2026</span></div>
+  <ul class="tx">
+    <li><div><p>BBVAL Black · Card issued</p><small>Metal · •••• 1225</small></div><b>$0.00</b></li>
+    <li><div><p>Concierge · Coffee in bed</p><small>Marcos · Complimentary</small></div><b class="gold">Free</b></li>
+    <li><div><p>Annual fee</p><small>Waived forever</small></div><b>$0.00</b></li>
+    <li><div><p>Welcome bonus</p><small>For saying yes</small></div><b class="gold">+1,225 pts</b></li>
+  </ul>
+
+  <nav class="tabs">
+    <button class="on" data-go="wallet"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg>Wallet</button>
+    <button data-go="benefits"><svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7Z"/></svg>Benefits</button>
+    <button data-go="member"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Member</button>
+  </nav>
+</main>
+
+<!-- ================= 4. PERK ================= -->
+<main class="screen" data-screen="perk">
+  <header class="topbar">
+    <button class="icon-btn" data-go="wallet" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+    <img class="logo-img" src="img/logo-bbval.png" alt="BBVAL">
+    <span style="width:34px"></span>
+  </header>
+
+  <!-- step A: the funny statement line -->
+  <div id="perkStmt" style="display:flex;flex-direction:column;flex:1">
+    <section class="stmt">
+      <p class="kicker when"><i></i>New transaction</p>
+      <h1 style="margin-top:8px">Something just <em>cleared</em></h1>
+      <div class="receipt">
+        <img class="r-logo" src="img/logo-bbval.png" alt="">
+        <hr>
+        <div class="r-row"><span>DATE</span><span id="rDate">DEC 24 2026 · 20:00</span></div>
+        <div class="r-row"><span>CARD</span><span>BLACK •••• 1225</span></div>
+        <div class="r-row"><span>AUTH</span><span id="rAuth">MRCS-001</span></div>
+        <hr>
+        <p class="merchant" id="rMerchant">FINE JEWELRY<br>ALREADY PAID · DON'T ASK HOW MUCH</p>
+        <hr>
+        <div class="amt"><span>AMOUNT</span><b id="rAmt">$••••</b></div>
+        <span class="status">● <span id="rStatus">Approved by your concierge</span></span>
+      </div>
+    </section>
+    <div style="flex:1"></div>
+    <button class="btn hold" id="holdBtn"><span class="fill"></span><span>Hold to reveal</span></button>
+    <p class="fine">Press and hold to see what you bought.</p>
+  </div>
+
+  <!-- step B: the reveal -->
+  <div id="perkReveal" style="display:none">
+    <div class="reveal-photo"><div class="img" id="pImg"></div>
+      <div class="ph" id="pPh"><div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 8"/></svg><br>Photo of the gift goes here</div></div>
+    </div>
+    <section class="reveal-body">
+      <span class="badge"><i></i><span id="pTag">Perk 1 of 4</span></span>
+      <h1 id="pTitle">Something to <em>wear</em></h1>
+      <p class="note" id="pNote">For the wrist that holds my hand.<span class="sig">— M.</span></p>
+      <div class="sheet redeem">
+        <ul class="rows" id="pRows"></ul>
+      </div>
+      <button class="btn ghost" data-go="wallet" style="margin-top:16px">Back to wallet</button>
+    </section>
+  </div>
+</main>
+
+<!-- ================= 5. BENEFITS ================= -->
+<main class="screen" data-screen="benefits">
+  <header class="topbar">
+    <img class="logo-img" src="img/logo-bbval.png" alt="BBVAL">
+    <div class="avatar"><span>V</span></div>
+  </header>
+  <section style="margin-top:18px">
+    <p class="kicker">Black Infinite</p>
+    <h1 style="margin-top:4px">Your <em>benefits</em></h1>
+  </section>
+
+  <div class="ben-card">
+    <span class="label">Credit limit</span>
+    <b>Unlimited</b>
+    <p>Redeemable only with Marcos. Not valid with any other cardholder, anywhere, ever.</p>
+  </div>
+
+  <div class="sheet" style="margin-top:12px">
+    <span class="label">Personal concierge</span>
+    <div class="concierge">
+      <div class="avatar"><span>M</span></div>
+      <div><p>Marcos</p><small><i></i>Available 24/7 · replies fast</small></div>
+      <a class="icon-btn" id="waBtn" href="#" aria-label="Message your concierge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.9A8 8 0 1 1 21 12Z"/></svg></a>
+    </div>
+  </div>
+
+  <div class="sheet" style="margin-top:12px">
+    <ul class="rows">
+      <li><svg viewBox="0 0 24 24"><path d="M2 16 22 8l-8 14-2-6-6-2"/></svg><span>Travel insurance<small>Marcos carries the bags</small></span><b>Included</b></li>
+      <li><svg viewBox="0 0 24 24"><path d="M3 11h18v6H3zM5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3M5 17v2M19 17v2"/></svg><span>Airport lounge<small>His shoulder, any flight</small></span><b>Unlimited</b></li>
+      <li><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/></svg><span>Purchase protection<small>Fights forgiven in 24 h</small></span><b>Active</b></li>
+      <li><svg viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9Z"/><path d="M3 9h18"/></svg><span>Rewards rate<small>Per kiss, hug or dance</small></span><b>10×</b></li>
+    </ul>
+  </div>
+
+  <nav class="tabs">
+    <button data-go="wallet"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg>Wallet</button>
+    <button class="on" data-go="benefits"><svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7Z"/></svg>Benefits</button>
+    <button data-go="member"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Member</button>
+  </nav>
+</main>
+
+<!-- ================= 6. MEMBER SINCE ================= -->
+<main class="screen" data-screen="member">
+  <header class="topbar center"><img class="logo-img" src="img/logo-bbval.png" alt="BBVAL"></header>
+  <section class="fin">
+    <div style="position:relative"><div class="glow"></div><div class="card-art sweep"></div></div>
+    <div class="since">
+      <span class="label">Member since</span>
+      <b>2026</b>
+    </div>
+    <p class="letter">Every perk in here runs out one day. The limit on this card never will. Merry Christmas, mi amor.</p>
+    <p class="sig">— Marcos</p>
+  </section>
+  <nav class="tabs">
+    <button data-go="wallet"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg>Wallet</button>
+    <button data-go="benefits"><svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7Z"/></svg>Benefits</button>
+    <button class="on" data-go="member"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Member</button>
+  </nav>
+</main>
+
+<nav class="proto" id="proto"></nav>
+
+<script>
+/* ===== Perks: edit dates, copy and photos here =====
+   unlock: when the perk opens (her local time). photo: put files in img/perks/. */
+const PERKS = [
+  { id: 'bracelet', name: 'Fine jewelry', tag: 'Wear it', unlock: '2026-12-24T20:00',
+    icon: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="5" r="1.6"/>',
+    merchant: 'FINE JEWELRY<br>ALREADY PAID · DON\'T ASK HOW MUCH', amount: '$••••', status: 'Approved by your concierge',
+    title: 'Something to <em>wear</em>', note: 'For the wrist that holds my hand.', photo: 'img/perks/bracelet.jpg',
+    rows: [['gift', 'How to redeem', 'Look under the tree'], ['clock', 'Valid', 'Forever']] },
+  { id: 'etereo', name: 'Hands & feet, unlimited', tag: 'ETEREO CDMX', unlock: '2026-12-25T10:00',
+    icon: '<path d="M7 21v-8a2 2 0 0 1 4 0V4a2 2 0 0 1 4 0v9"/><path d="M15 11a2 2 0 0 1 4 0v4a6 6 0 0 1-6 6h-1"/>',
+    merchant: 'ETEREO CDMX<br>MANI + PEDI · QTY ∞', amount: '∞', status: 'Recurring · never cancels',
+    title: 'Unlimited <em>mani-pedi</em>', note: 'You take care of everyone. Now someone takes care of you, as often as you want.', photo: 'img/perks/etereo.jpg',
+    rows: [['pin', 'Where', 'ETEREO, CDMX'], ['gift', 'How to redeem', 'Tell your concierge a date'], ['clock', 'Visits left', 'Unlimited']] },
+  { id: 'shopping', name: 'Shopping day', tag: 'Personal shopper', unlock: '2026-12-25T18:00',
+    icon: '<path d="M6 7h12l1 14H5Z"/><path d="M9 7a3 3 0 0 1 6 0"/>',
+    merchant: 'BOUTIQUE CREDIT<br>PERSONAL SHOPPER INCL. (MARCOS)', amount: '$••••', status: 'Bag-holder included',
+    title: 'A day of <em>shopping</em>', note: 'A gift card, and me holding the bags and saying “it looks amazing” every time. Because it will.', photo: 'img/perks/shopping.jpg',
+    rows: [['gift', 'How to redeem', 'Pick a Saturday'], ['user', 'Shopper', 'Marcos, all day']] },
+  { id: 'trip', name: 'Private escape', tag: 'Destination classified', unlock: '2026-12-31T21:00',
+    icon: '<path d="M2 16 22 8l-8 14-2-6-6-2"/>',
+    merchant: 'BBVAL TRAVEL<br>DESTINATION: CLASSIFIED · 2 NIGHTS', amount: '$••••', status: 'Boarding pass held by concierge',
+    title: 'Pack a <em>bag</em>', note: 'A couple of days, just us. Where? You find out when we get there.', photo: 'img/perks/trip.jpg',
+    rows: [['pin', 'Destination', 'Surprise'], ['clock', 'Duration', '2 nights'], ['gift', 'Bring', 'Swimsuit + something nice']] },
+];
+const CONCIERGE_WA = ''; // e.g. 'https://wa.me/52XXXXXXXXXX' to open a chat with Marcos
+
+const ICONS = {
+  gift: '<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8S10 3 7.5 4.5 9 8 12 8Zm0 0s2-5 4.5-3.5S15 8 12 8Z"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  pin: '<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+};
+const svg = (p, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24">${p}</svg>`;
+
+/* ===== time: ?now=2026-12-25T12:00 fakes the clock, ?preview unlocks all ===== */
+const q = new URLSearchParams(location.search);
+const now = () => q.get('now') ? new Date(q.get('now')) : new Date();
+const isOpen = p => q.has('preview') || now() >= new Date(p.unlock);
+const opened = JSON.parse(localStorage.getItem('bbval-opened') || '[]');
+if (q.has('proto') === false && q.has('clean')) document.body.classList.add('hide-proto');
+
+function countdown(d) {
+  const ms = new Date(d) - now(); const h = Math.floor(ms / 36e5), dd = Math.floor(h / 24);
+  return dd >= 1 ? `${dd}d ${h % 24}h` : `${h}h ${Math.floor(ms / 6e4) % 60}m`;
+}
+const fmtDate = d => new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+/* ===== router ===== */
+const screens = [...document.querySelectorAll('.screen')];
+function go(name, arg) {
+  screens.forEach(s => s.classList.toggle('on', s.dataset.screen === name));
+  if (name === 'wallet') renderWallet();
+  if (name === 'perk') openPerk(arg);
+  document.querySelectorAll('#proto a').forEach(a => a.classList.toggle('on', a.dataset.s === name));
+  scrollTo(0, 0);
+  history.replaceState(null, '', '#' + name + (arg ? '/' + arg : ''));
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { e.preventDefault(); go(b.dataset.go); } });
+document.getElementById('proto').innerHTML = ['activate', 'activated', 'wallet', 'perk', 'benefits', 'member']
+  .map(s => `<a href="#${s}" data-s="${s}">${s}</a>`).join('');
+document.getElementById('proto').addEventListener('click', e => { const a = e.target.closest('a'); if (a) { e.preventDefault(); go(a.dataset.s, a.dataset.s === 'perk' ? PERKS[0].id : ''); } });
+
+/* ===== 1. signature pad ===== */
+(() => {
+  const pad = document.getElementById('pad'), c = document.getElementById('padCanvas'), x = c.getContext('2d'), btn = document.getElementById('activateBtn');
+  let drawing = false, last, len = 0;
+  const fit = () => { const r = c.getBoundingClientRect(), d = devicePixelRatio || 1; c.width = r.width * d; c.height = r.height * d; x.scale(d, d);
+    x.lineCap = x.lineJoin = 'round'; x.strokeStyle = '#ead39c'; x.lineWidth = 2.2; };
+  new ResizeObserver(fit).observe(pad);
+  const pt = e => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  c.addEventListener('pointerdown', e => { drawing = true; last = pt(e); c.setPointerCapture(e.pointerId); });
+  c.addEventListener('pointermove', e => { if (!drawing) return; const p = pt(e);
+    x.beginPath(); x.moveTo(...last); x.lineTo(...p); x.stroke(); len += Math.hypot(p[0] - last[0], p[1] - last[1]); last = p;
+    if (len > 120) { pad.classList.add('signed'); btn.disabled = false; } });
+  c.addEventListener('pointerup', () => drawing = false);
+  document.getElementById('clearPad').onclick = () => { x.clearRect(0, 0, c.width, c.height); len = 0; pad.classList.remove('signed'); btn.disabled = true; };
+  btn.onclick = () => { if (navigator.vibrate) navigator.vibrate([20, 40, 20]); localStorage.setItem('bbval-active', '1'); go('activated'); };
+})();
+
+/* ===== 3. wallet ===== */
+function renderWallet() {
+  const h = now().getHours();
+  document.getElementById('wGreet').textContent = h < 12 ? 'Good morning' : h < 19 ? 'Good afternoon' : 'Good evening';
+  const open = PERKS.filter(isOpen).length;
+  document.getElementById('perkCount').textContent = `${open} of ${PERKS.length} unlocked`;
+  // locked passes sit at the back of the stack, the newest open perk sits in front
+  const order = [...PERKS].sort((a, b) => (isOpen(a) - isOpen(b)) || (new Date(b.unlock) - new Date(a.unlock)));
+  document.getElementById('passes').innerHTML = order.map(p => {
+    const o = isOpen(p), seen = opened.includes(p.id);
+    return `<button class="pass ${o ? '' : 'locked'} ${o && !seen ? 'new' : ''}" data-perk="${p.id}">
+      <div class="top"><div class="who"><span class="ico">${svg(o ? p.icon : ICONS.lock)}</span>
+        <div><p class="name">${o ? p.name : 'Locked perk'}</p><p class="tag">${o ? p.tag : 'Opens ' + fmtDate(p.unlock)}</p></div></div>
+        ${o ? (seen ? '<span class="badge grey"><i></i>Opened</span>' : '<span class="badge"><i></i>New</span>') : '<span class="badge grey"><i></i>Locked</span>'}</div>
+      <div class="bottom"><div><span class="label">Perk</span><b>${String(PERKS.indexOf(p) + 1).padStart(2, '0')} / ${String(PERKS.length).padStart(2, '0')}</b></div>
+        <div class="r"><span class="label">${o ? 'Status' : 'Unlocks in'}</span><b class="cd">${o ? (seen ? 'Redeemed' : 'Ready') : countdown(p.unlock)}</b></div></div>
+    </button>`;
+  }).join('');
+}
+document.getElementById('passes').addEventListener('click', e => {
+  const b = e.target.closest('.pass'); if (!b) return;
+  const p = PERKS.find(p => p.id === b.dataset.perk);
+  if (!isOpen(p)) { b.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], 300); return; }
+  go('perk', p.id);
+});
+
+/* ===== 4. perk ===== */
+function openPerk(id) {
+  const p = PERKS.find(p => p.id === id) || PERKS[0], i = PERKS.indexOf(p);
+  const stmt = document.getElementById('perkStmt'), rev = document.getElementById('perkReveal');
+  const showReveal = q.get('step') === 'reveal';
+  stmt.style.display = showReveal ? 'none' : 'flex'; rev.style.display = showReveal ? 'block' : 'none';
+  const d = new Date(p.unlock);
+  document.getElementById('rDate').textContent = d.toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }).toUpperCase().replace(',', '') + ' · ' + d.toTimeString().slice(0, 5);
+  document.getElementById('rAuth').textContent = 'MRCS-' + String(i + 1).padStart(3, '0');
+  document.getElementById('rMerchant').innerHTML = p.merchant;
+  document.getElementById('rAmt').textContent = p.amount;
+  document.getElementById('rStatus').textContent = p.status;
+  document.getElementById('pTag').textContent = `Perk ${i + 1} of ${PERKS.length}`;
+  document.getElementById('pTitle').innerHTML = p.title;
+  document.getElementById('pNote').innerHTML = p.note + '<span class="sig">— M.</span>';
+  document.getElementById('pRows').innerHTML = p.rows.map(([ic, k, v]) => `<li>${svg(ICONS[ic])}<span>${k}</span><b>${v}</b></li>`).join('');
+  const img = new Image(); img.onload = () => { document.getElementById('pImg').style.backgroundImage = `url(${p.photo})`; document.getElementById('pPh').style.display = 'none'; }; img.src = p.photo;
+  document.getElementById('holdBtn').dataset.perk = p.id;
+}
+(() => { // hold-to-reveal: 1.2s press fills the button, then flips to the reveal
+  const b = document.getElementById('holdBtn'), f = b.querySelector('.fill'); let anim;
+  b.addEventListener('pointerdown', () => {
+    anim = f.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 1200, fill: 'forwards', easing: 'linear' });
+    anim.onfinish = () => {
+      if (navigator.vibrate) navigator.vibrate(60);
+      const id = b.dataset.perk; if (!opened.includes(id)) { opened.push(id); localStorage.setItem('bbval-opened', JSON.stringify(opened)); }
+      document.getElementById('perkStmt').style.display = 'none'; document.getElementById('perkReveal').style.display = 'block'; scrollTo(0, 0);
+      f.style.transform = 'scaleX(0)'; anim.cancel();
+    };
+  });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, () => { if (anim && anim.playState === 'running') anim.reverse(); }));
+})();
+
+/* ===== 5. concierge ===== */
+document.getElementById('waBtn').href = CONCIERGE_WA || '#';
+
+/* ===== start ===== */
+const [start, arg] = location.hash.slice(1).split('/');
+go(start || (localStorage.getItem('bbval-active') ? 'wallet' : 'activate'), arg);
+</script>
+</body>
+</html>

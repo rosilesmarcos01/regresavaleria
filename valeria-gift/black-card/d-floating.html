@@ -368,7 +368,7 @@
   knob.addEventListener('pointermove', e => { if (dragging) set(e.clientX - startX); });
   knob.addEventListener('pointerup', () => {
     if (!dragging) return; dragging = false; knob.style.transition = '';
-    if (x > max() * 0.85) { set(max()); done = true; slider.classList.add('done'); slider.querySelector('.slider-text').textContent = 'Invitation accepted'; if (navigator.vibrate) navigator.vibrate(30); }
+    if (x > max() * 0.85) { set(max()); done = true; slider.classList.add('done'); slider.querySelector('.slider-text').textContent = 'Invitation accepted'; if (navigator.vibrate) navigator.vibrate(30); setTimeout(() => location.href = 'app.html#activate', 900); }
     else set(0);
   });
 </script>
