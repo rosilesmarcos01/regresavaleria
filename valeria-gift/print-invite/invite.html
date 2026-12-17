@@ -33,46 +33,46 @@
     -webkit-mask: linear-gradient(180deg, transparent, #000 60%); mask: linear-gradient(180deg, transparent, #000 60%); }
 
   /* double gold frame, inside the safe zone (trim is 0.125in in) */
-  .frame { position: absolute; inset: calc(0.125in + 0.2in); border: 0.6pt solid rgba(201,164,92,.75); }
+  .frame { position: absolute; inset: calc(0.125in + 0.28in); border: 0.6pt solid rgba(201,164,92,.75); }
   .frame::after { content: ""; position: absolute; inset: 3.5pt; border: 0.35pt solid rgba(201,164,92,.38); }
   .corner { position: absolute; width: 9pt; height: 9pt; background: #0b0909; }
   .corner::before { content: "◆"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 6pt; color: var(--gold); }
   .tl { top: -4.5pt; left: -4.5pt; } .tr { top: -4.5pt; right: -4.5pt; } .bl { bottom: -4.5pt; left: -4.5pt; } .br { bottom: -4.5pt; right: -4.5pt; }
 
-  .content { position: absolute; inset: calc(0.125in + 0.42in) calc(0.125in + 0.42in); display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .content { position: absolute; inset: calc(0.125in + 0.6in) calc(0.125in + 0.58in) calc(0.125in + 0.62in); display: flex; flex-direction: column; align-items: center; text-align: center; }
 
   .logo { height: 15pt; filter: brightness(1.05); }
   .eyebrow { margin-top: 9pt; font-size: 5.6pt; letter-spacing: .42em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 7pt; }
   .eyebrow::before, .eyebrow::after { content: ""; width: 16pt; height: .5pt; background: var(--gold); opacity: .7; }
 
-  h1 { margin-top: 12pt; font-family: var(--serif); font-weight: 400; font-size: 25pt; line-height: 1.0; letter-spacing: -.01em; }
+  h1 { margin-top: 11pt; font-family: var(--serif); font-weight: 400; font-size: 23pt; line-height: 1.0; letter-spacing: -.01em; }
   h1 em { font-style: italic; background: var(--foil); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .lede { margin-top: 8pt; max-width: 3.3in; font-size: 7.4pt; line-height: 1.55; color: var(--muted); font-weight: 300; }
+  .lede { margin-top: 7pt; max-width: 3.2in; font-size: 7.4pt; line-height: 1.55; color: var(--muted); font-weight: 300; }
 
-  .cardwrap { position: relative; margin-top: 13pt; width: 2.45in; height: 1.545in; perspective: 900px; }
+  .cardwrap { position: relative; margin-top: 12pt; width: 2.2in; height: 1.387in; perspective: 900px; }
   .cardwrap::before { content: ""; position: absolute; inset: 12% 6% -14% 6%; background: radial-gradient(closest-side, rgba(234,211,156,.22), transparent); filter: blur(10px); }
   .card { position: absolute; inset: 0; border-radius: 9pt; background: url(../black-card/img/card-front.jpg) center/cover;
     transform: rotateX(8deg) rotateZ(-4deg);
     box-shadow: 0 14px 22px -10px rgba(0,0,0,.9), 0 0 0 .5pt rgba(255,255,255,.12), inset 0 .6pt 0 rgba(255,255,255,.18); }
   .card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.12) 45%, transparent 58%); }
 
-  .terms { margin-top: 18pt; width: 3.4in; display: grid; grid-template-columns: repeat(3, 1fr); border-top: .5pt solid rgba(201,164,92,.35); border-bottom: .5pt solid rgba(201,164,92,.35); }
+  .terms { margin-top: 15pt; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); border-top: .5pt solid rgba(201,164,92,.35); border-bottom: .5pt solid rgba(201,164,92,.35); }
   .terms div { padding: 5pt 0 5.5pt; }
   .terms div + div { border-left: .5pt solid rgba(201,164,92,.22); }
   .terms span { display: block; font-size: 4.8pt; letter-spacing: .32em; text-transform: uppercase; color: var(--faint); }
   .terms b { display: block; margin-top: 3pt; font-family: var(--serif); font-weight: 400; font-size: 11.5pt; color: var(--ink); }
 
-  .activate { margin-top: auto; margin-bottom: 2pt; width: 3.6in; display: flex; align-items: center; gap: 13pt; text-align: left; }
+  .activate { margin-top: auto; width: 100%; display: flex; align-items: center; gap: 13pt; text-align: left; }
   .plate { flex: none; padding: 5.5pt; border-radius: 4pt; background: linear-gradient(160deg, #f4ecdd, #e6d9c1);
     box-shadow: 0 0 0 .6pt var(--gold), 0 0 0 2.4pt #0b0909, 0 0 0 2.9pt rgba(201,164,92,.5); }
-  .plate img { display: block; width: 0.98in; height: 0.98in; }
+  .plate img { display: block; width: 0.9in; height: 0.9in; }
   .act-k { font-size: 5pt; letter-spacing: .38em; text-transform: uppercase; color: var(--gold); }
   .act-h { margin-top: 4pt; font-family: var(--serif); font-size: 15.5pt; line-height: 1.05; }
   .act-h em { font-style: italic; color: var(--gold-light); }
   .act-p { margin-top: 5pt; font-size: 6.4pt; line-height: 1.5; color: var(--muted); font-weight: 300; }
   .act-url { margin-top: 5pt; font-size: 5.4pt; letter-spacing: .12em; color: var(--faint); }
 
-  .fine { margin-top: 11pt; font-size: 4.6pt; line-height: 1.6; letter-spacing: .06em; color: rgba(246,239,230,.34); max-width: 3.6in; }
+  .fine { margin-top: 12pt; font-size: 4.6pt; line-height: 1.6; letter-spacing: .06em; color: rgba(246,239,230,.34); max-width: 100%; }
   .fine b { font-weight: 500; color: rgba(201,164,92,.7); letter-spacing: .28em; }
 </style>
 </head>
@@ -80,7 +80,7 @@
 <div class="sheet">
   
   
-  <div class="frame"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i></div>
+  <div class="frame"></div>
 
   <div class="content">
     <img class="logo" src="../black-card/img/logo-bbval.png" alt="BBVAL">
