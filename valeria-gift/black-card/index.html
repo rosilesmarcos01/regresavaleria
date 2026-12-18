@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a0710">
+<title>VMS Black Card · Private Client</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --burgundy-deep: #1c040a;
+    --burgundy: #3d0b18;
+    --burgundy-mid: #5a1226;
+    --gold: #c9a45c;
+    --gold-light: #ead39c;
+    --gold-dark: #8a6a2f;
+    --white: #fbf7f1;
+    --muted: rgba(251, 247, 241, 0.6);
+    --font-display: "Cormorant Garamond", Georgia, serif;
+    --font-body: "Inter", -apple-system, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: var(--font-body);
+    color: var(--white);
+    background:
+      radial-gradient(120% 60% at 50% 0%, var(--burgundy-mid) 0%, transparent 60%),
+      linear-gradient(180deg, var(--burgundy) 0%, var(--burgundy-deep) 100%);
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    -webkit-font-smoothing: antialiased;
+  }
+  .screen {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100dvh;
+    padding: calc(env(safe-area-inset-top) + 20px) 24px calc(env(safe-area-inset-bottom) + 28px);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Top bar */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted);
+  }
+  .monogram {
+    font-family: var(--font-display); font-size: 22px; letter-spacing: 0.18em;
+    color: var(--gold); font-weight: 500;
+  }
+  .lock { display: flex; align-items: center; gap: 6px; }
+  .lock svg { width: 11px; height: 11px; }
+
+  /* Greeting */
+  .greeting { margin-top: 26px; text-align: center; animation: fade 1s ease both; }
+  .eyebrow {
+    font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold);
+  }
+  .rule { width: 36px; height: 1px; background: var(--gold); opacity: .6; margin: 10px auto; }
+  h1 {
+    font-family: var(--font-display); font-weight: 400; font-size: 36px; line-height: 1.05;
+  }
+  h1 em { font-style: italic; color: var(--gold-light); }
+  .sub { margin-top: 10px; font-size: 13.5px; line-height: 1.6; color: var(--muted); font-weight: 300; }
+
+  /* Card */
+  .card-wrap { margin-top: 24px; perspective: 1000px; animation: rise 1.2s .2s cubic-bezier(.2,.7,.2,1) both; }
+  .card {
+    position: relative; width: 100%; aspect-ratio: 1.586; border-radius: 18px; overflow: hidden;
+    padding: 22px 22px 20px;
+    background:
+      radial-gradient(140% 90% at 0% 0%, #2a2a2a 0%, #0c0c0c 55%, #050505 100%);
+    box-shadow:
+      0 30px 60px -20px rgba(0,0,0,.8),
+      0 0 0 1px rgba(201,164,92,.35) inset,
+      0 1px 0 rgba(255,255,255,.08) inset;
+    display: flex; flex-direction: column; justify-content: space-between;
+    transform: rotateX(6deg);
+  }
+  .card::before { /* brushed-metal texture */
+    content: ""; position: absolute; inset: 0; opacity: .07; pointer-events: none;
+    background: repeating-linear-gradient(90deg, #fff 0 1px, transparent 1px 3px);
+  }
+  .card::after { /* moving shine */
+    content: ""; position: absolute; top: -50%; left: -60%; width: 40%; height: 200%;
+    background: linear-gradient(90deg, transparent, rgba(234,211,156,.18), transparent);
+    transform: rotate(20deg);
+    animation: shine 5s 1.4s ease-in-out infinite;
+  }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; position: relative; }
+  .card-brand {
+    font-family: var(--font-display); font-size: 26px; letter-spacing: .2em; color: var(--gold); font-weight: 500;
+  }
+  .card-tier { font-size: 9px; letter-spacing: .4em; color: var(--gold-light); text-transform: uppercase; margin-top: 2px; }
+  .contactless { width: 22px; height: 22px; color: var(--gold); opacity: .8; }
+  .chip {
+    position: relative; width: 42px; height: 32px; border-radius: 6px;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold) 45%, var(--gold-dark));
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.25);
+  }
+  .chip::before, .chip::after { content: ""; position: absolute; background: rgba(0,0,0,.25); }
+  .chip::before { left: 33%; right: 33%; top: 0; bottom: 0; border-left: 1px solid rgba(0,0,0,.25); border-right: 1px solid rgba(0,0,0,.25); background: none; }
+  .chip::after { top: 50%; left: 0; right: 0; height: 1px; }
+  .card-bottom { display: flex; justify-content: space-between; align-items: flex-end; position: relative; }
+  .card-number { font-size: 13px; letter-spacing: .18em; color: var(--muted); margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+  .card-name { font-size: 13px; letter-spacing: .24em; text-transform: uppercase; color: var(--white); font-weight: 500; }
+  .card-since { text-align: right; font-size: 8px; letter-spacing: .2em; color: var(--muted); text-transform: uppercase; line-height: 1.6; }
+  .card-since b { display: block; font-size: 12px; color: var(--gold-light); font-weight: 500; letter-spacing: .1em; }
+
+  /* Privileges */
+  .privileges {
+    margin-top: 22px; display: grid; grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid rgba(201,164,92,.25); border-bottom: 1px solid rgba(201,164,92,.25);
+    animation: fade 1s .6s ease both;
+  }
+  .priv { padding: 12px 6px; text-align: center; }
+  .priv + .priv { border-left: 1px solid rgba(201,164,92,.18); }
+  .priv-value { font-family: var(--font-display); font-size: 22px; color: var(--gold-light); line-height: 1; font-variant-numeric: lining-nums; }
+  .priv-label { margin-top: 6px; font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+
+  /* CTA */
+  .spacer { flex: 1; min-height: 20px; }
+  .cta-area { animation: fade 1s .8s ease both; }
+  .cta {
+    display: block; width: 100%; border: 0; cursor: pointer;
+    padding: 17px; border-radius: 14px;
+    font-family: var(--font-body); font-size: 13px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase;
+    color: #2a0710;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold) 55%, #b48a42);
+    box-shadow: 0 12px 30px -10px rgba(201,164,92,.55);
+    transition: transform .15s ease;
+  }
+  .cta:active { transform: scale(.98); }
+  .fine { margin-top: 14px; text-align: center; font-size: 10.5px; letter-spacing: .08em; color: rgba(251,247,241,.4); line-height: 1.6; }
+
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(40px) scale(.96); } to { opacity: 1; transform: none; } }
+  @keyframes shine { 0% { left: -60%; } 40%, 100% { left: 130%; } }
+</style>
+</head>
+<body>
+  <main class="screen">
+    <header class="topbar">
+      <span class="monogram">VMS</span>
+      <span class="lock">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        Private Client
+      </span>
+    </header>
+
+    <section class="greeting">
+      <p class="eyebrow">By invitation only</p>
+      <div class="rule"></div>
+      <h1>Welcome,<br><em>Valeria.</em></h1>
+      <p class="sub">Your membership has been approved.<br>Your card is ready to be activated.</p>
+    </section>
+
+    <div class="card-wrap">
+      <div class="card" aria-label="VMS Black Card">
+        <div class="card-top">
+          <div>
+            <div class="card-brand">VMS</div>
+            <div class="card-tier">Black</div>
+          </div>
+          <svg class="contactless" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 7a7 7 0 0 1 0 10"/><path d="M11.5 4.5a11 11 0 0 1 0 15"/><path d="M15 2a15 15 0 0 1 0 20"/></svg>
+        </div>
+        <div class="chip"></div>
+        <div class="card-bottom">
+          <div>
+            <div class="card-number">•••• •••• •••• 1225</div>
+            <div class="card-name">Valeria</div>
+          </div>
+          <div class="card-since">Member since<b>2026</b></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="privileges">
+      <div class="priv"><div class="priv-value">∞</div><div class="priv-label">Spending limit</div></div>
+      <div class="priv"><div class="priv-value">24/7</div><div class="priv-label">Concierge</div></div>
+      <div class="priv"><div class="priv-value">No. 1</div><div class="priv-label">Of one</div></div>
+    </section>
+
+    <div class="spacer"></div>
+
+    <div class="cta-area">
+      <button class="cta" type="button">Activate my card</button>
+      <p class="fine">Exclusive privileges await upon activation.</p>
+    </div>
+  </main>
+</body>
+</html>

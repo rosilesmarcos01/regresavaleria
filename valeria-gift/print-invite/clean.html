@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BBVAL invitation (clean)</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  @page { size: 5.25in 7.25in; margin: 0; }
+  :root { --gold: #c9a45c; --gold-light: #e3c98e; --ink: #f4ede3; --muted: rgba(244,237,227,.55);
+    --serif: "Instrument Serif", Georgia, serif; --ui: "Inter Tight", system-ui, sans-serif; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 5.25in; height: 7.25in; background: #1e050c; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-family: var(--ui); color: var(--ink); }
+  .sheet { position: relative; width: 5.25in; height: 7.25in; background: radial-gradient(90% 60% at 50% 38%, #3b0c19 0%, #2a0711 55%, #1c040a 100%); }
+  .frame { position: absolute; inset: calc(0.125in + 0.3in); border: .5pt solid rgba(201,164,92,.6); }
+  .content { position: absolute; inset: calc(0.125in + 0.3in); display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0.62in 0.45in 0.55in; }
+
+  .logo { height: 13pt; }
+  .eyebrow { margin-top: 12pt; font-size: 5.4pt; letter-spacing: .5em; text-transform: uppercase; color: var(--gold); }
+
+  .mid { margin: auto 0; }
+  h1 { font-family: var(--serif); font-weight: 400; font-size: 46pt; line-height: .96; letter-spacing: -.01em; }
+  h1 em { font-style: italic; color: var(--gold-light); }
+  .rule { width: 22pt; height: .5pt; background: var(--gold); margin: 16pt auto 14pt; opacity: .8; }
+  .lede { font-family: var(--serif); font-style: italic; font-size: 12.5pt; line-height: 1.4; font-weight: 400; color: var(--muted); max-width: none; white-space: nowrap; margin: 0 auto; }
+
+  .sig { margin-top: 12pt; font-family: var(--serif); font-style: italic; font-size: 11pt; color: var(--gold-light); }
+  .meta { position: absolute; left: 0.3in; right: 0.3in; bottom: 0.28in; display: flex; justify-content: space-between; text-align: left; }
+  .meta div + div { text-align: right; }
+  .meta span { display: block; font-size: 4.6pt; letter-spacing: .35em; text-transform: uppercase; color: rgba(244,237,227,.38); }
+  .meta b { display: block; margin-top: 2.5pt; font-family: var(--serif); font-weight: 400; font-size: 10pt; color: var(--ink); }
+  .qrwrap { display: flex; flex-direction: column; align-items: center; }
+  .plate { padding: 6pt; border-radius: 3pt; background: #f1e9db; }
+  .plate img { display: block; width: 0.95in; height: 0.95in; }
+  .scan { margin-top: 10pt; font-size: 5.4pt; letter-spacing: .45em; text-transform: uppercase; color: var(--gold); }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="frame"></div>
+  <div class="content">
+    <img class="logo" src="../black-card/img/logo-bbval.png" alt="BBVAL">
+    <div class="eyebrow">For: Valeria Cabrera</div>
+
+    <div class="mid">
+      <h1>This year<br>Santa switched<br><em>banks.</em></h1>
+      <div class="rule"></div>
+      <p class="lede">And he’s in charge of your Christmas bonus.</p>
+    </div>
+
+    <div class="qrwrap">
+      <div class="plate"><img src="assets/qr.svg" alt=""></div>
+      <div class="scan">Scan me</div>
+    </div>
+    <div class="meta"><div><span>Member</span><b>Nº 0001</b></div><div><span>Valid thru</span><b>Forever</b></div></div>
+  </div>
+</div>
+</body>
+</html>
