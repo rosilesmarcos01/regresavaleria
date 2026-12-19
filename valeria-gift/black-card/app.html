@@ -271,6 +271,101 @@
       linear-gradient(165deg, #1a1918 0%, #0b0b0b 55%, #030303 100%); }
   .ben-card { background: radial-gradient(90% 130% at 100% 0%, rgba(234,211,156,.16), transparent 60%), linear-gradient(160deg, #191715, #070606); }
   .reveal-photo { background: radial-gradient(40% 50% at 50% 42%, rgba(234,211,156,.18), transparent 70%), #050404; }
+
+  /* ================= v4: remaining screens ================= */
+  .tabs { grid-template-columns: repeat(4,1fr); } .tabs button { font-size: 11px; gap: 5px; }
+  .mini { display: block; width: 100%; border: 0; background: none; padding: 0; cursor: pointer; text-align: left; }
+  .mini-hint { display: block; margin-top: 8px; text-align: center; font-size: 10.5px; color: var(--faint); }
+
+  /* toast + notification */
+  .toast { position: fixed; left: 50%; bottom: 110px; transform: translate(-50%, 20px); opacity: 0; z-index: 70; max-width: 340px; width: calc(100% - 52px);
+    padding: 14px 18px; border-radius: 16px; font-size: 13.5px; line-height: 1.4; text-align: center; color: var(--night); background: var(--ivory);
+    box-shadow: 0 20px 40px rgba(0,0,0,.6); transition: .4s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+  .notif { position: fixed; left: 50%; top: calc(env(safe-area-inset-top) + 10px); z-index: 70; width: calc(100% - 20px); max-width: 410px;
+    display: grid; grid-template-columns: 38px 1fr; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 22px; cursor: pointer;
+    background: rgba(40,34,32,.72); backdrop-filter: blur(24px) saturate(1.4); -webkit-backdrop-filter: blur(24px) saturate(1.4);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), 0 20px 40px rgba(0,0,0,.55); transform: translate(-50%, -140%); transition: transform .6s cubic-bezier(.2,.9,.25,1.1); }
+  .notif.on { transform: translate(-50%, 0); }
+  .app-ico { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(160deg, #1b1a1c, #030303); box-shadow: inset 0 0 0 1px rgba(234,211,156,.3); }
+  .app-ico img { width: 28px; }
+  .n-top { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); } .n-top b { font-weight: 500; text-transform: uppercase; letter-spacing: .08em; font-size: 10.5px; color: var(--ink); }
+  .n-title { margin-top: 2px; font-size: 14px; font-weight: 600; } .n-body { font-size: 13.5px; color: rgba(246,239,230,.75); }
+
+  /* complete state */
+  .complete { display: none; margin-bottom: 14px; padding: 20px; border-radius: 20px; text-align: center;
+    background: radial-gradient(90% 120% at 50% 0%, rgba(234,211,156,.16), transparent 65%), linear-gradient(160deg, #191715, #070606);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 0 0 1px rgba(234,211,156,.3); }
+  .complete.on { display: block; } .complete h2 { margin-top: 8px; }
+
+  /* card details */
+  .flip-stage { position: relative; margin: 26px 0 14px; perspective: 1200px; }
+  .flip { position: relative; aspect-ratio: 1.586; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.2,.8,.2,1); cursor: pointer; }
+  .flip.on { transform: rotateY(180deg); }
+  .flip .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .back-face { transform: rotateY(180deg); border-radius: 16px; overflow: hidden;
+    background: radial-gradient(60% 80% at 80% 0%, rgba(255,250,235,.08), transparent 60%), linear-gradient(165deg, #1a1918, #0b0b0b 55%, #030303);
+    box-shadow: 0 40px 60px -24px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.16), inset 0 0 0 1px rgba(234,211,156,.12); }
+  .back-face .stripe { position: absolute; left: 0; right: 0; top: 22px; height: 40px; background: linear-gradient(180deg, #050505, #141414); }
+  .sig-strip { position: absolute; left: 20px; right: 20px; top: 76px; height: 32px; border-radius: 4px; display: flex; align-items: center; justify-content: space-between; padding: 0 10px;
+    background: linear-gradient(180deg, #f2eadb, #e2d6bf); color: #1d1410; }
+  .sig-strip span { font-family: var(--serif); font-style: italic; font-size: 19px; }
+  .sig-strip b { font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 13px; letter-spacing: .1em; }
+  .b-num { position: absolute; left: 20px; bottom: 50px; font-family: "JetBrains Mono", monospace; font-size: 16px; letter-spacing: .12em; color: rgba(246,239,230,.85); }
+  .b-meta { position: absolute; left: 20px; right: 20px; bottom: 16px; display: flex; gap: 24px; font-size: 7.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--faint); }
+  .b-meta b { display: block; margin-top: 2px; font-family: var(--serif); font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--ink); font-weight: 400; }
+  .cvv { cursor: pointer; }
+  .toggle-row { cursor: pointer; }
+  .switch { width: 46px; height: 28px; border-radius: 999px; background: rgba(255,255,255,.1); position: relative; justify-self: end; }
+  .switch::after { content: ""; position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--ivory); transition: transform .25s; }
+  .switch.try::after { transform: translateX(8px); }
+
+  /* locked perk */
+  .sealed { position: relative; margin: 26px 0 0; }
+  .sealed-card { position: relative; aspect-ratio: 1.586; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    background: radial-gradient(60% 80% at 80% 0%, rgba(255,250,235,.07), transparent 60%), linear-gradient(165deg, #151413, #080808 60%, #030303);
+    box-shadow: 0 40px 60px -24px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.14), inset 0 0 0 1px rgba(234,211,156,.14); }
+  .wax { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 14px;
+    background: radial-gradient(circle at 35% 30%, #fff3cf, #d9b56c 45%, #9c7634 100%); box-shadow: 0 10px 30px -8px rgba(201,164,92,.7), inset 0 1px 1px rgba(255,255,255,.7); }
+  .wax svg { width: 24px; height: 24px; fill: none; stroke: var(--night); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .s-date { margin-top: 6px; font-family: var(--serif); font-size: 24px; }
+  .cd-big { display: grid; grid-template-columns: repeat(4,1fr); margin-top: 22px; }
+  .cd-big div { text-align: center; } .cd-big div + div { border-left: 1px solid var(--line); }
+  .cd-big b { display: block; font-family: var(--serif); font-weight: 400; font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums;
+    background: linear-gradient(100deg, #9c7634, #f5e4b5 35%, #c9a45c 60%, #fff1c8 80%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .cd-big span { display: block; margin-top: 6px; font-size: 9.5px; letter-spacing: .24em; text-transform: uppercase; color: var(--faint); }
+
+  /* rewards */
+  .pts-hero { margin-top: 22px; padding: 26px 20px 20px; border-radius: 22px; text-align: center;
+    background: radial-gradient(80% 110% at 50% 0%, rgba(234,211,156,.16), transparent 60%), linear-gradient(160deg, #191715, #070606);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 0 0 1px rgba(234,211,156,.22), 0 30px 60px -30px rgba(0,0,0,.95); }
+  .pts-hero > b { display: block; font-family: var(--serif); font-weight: 400; font-size: 72px; line-height: 1; letter-spacing: -.02em; }
+  .pts-hero .label { display: block; margin-top: 6px; }
+  .earn { display: flex; justify-content: center; gap: 16px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); }
+  .earn b { color: var(--gold-light); font-weight: 500; }
+  .catalog { list-style: none; }
+  .catalog li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.06); }
+  .catalog li:first-child { border-top: 0; }
+  .catalog p { font-size: 15px; } .catalog small { display: block; margin-top: 3px; font-size: 12px; color: var(--faint); }
+  .catalog button { height: 36px; padding: 0 14px; border: 0; border-radius: 999px; cursor: pointer; font: 500 12.5px var(--ui); color: var(--night); background: var(--ivory); white-space: nowrap; }
+  .catalog button[disabled] { background: rgba(255,255,255,.06); color: var(--faint); }
+
+  /* concierge */
+  .c-head { margin-top: 18px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .avatar.big { width: 84px; height: 84px; } .avatar.big span { font-size: 38px; }
+  .c-status { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+  .c-status i { width: 6px; height: 6px; border-radius: 50%; background: #6fcf8f; }
+  .chat { margin-top: 26px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+  .bubble { max-width: 82%; padding: 12px 15px; border-radius: 20px 20px 20px 6px; font-size: 14.5px; line-height: 1.4; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.05); }
+  .bubble.me { align-self: flex-end; border-radius: 20px 20px 6px 20px; color: var(--night); background: var(--ivory); }
+  .quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .quick button { height: 38px; padding: 0 14px; border: 0; border-radius: 999px; cursor: pointer; font: 400 13.5px var(--ui); color: var(--ink);
+    background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px rgba(234,211,156,.22); }
+  .compose { display: grid; grid-template-columns: 1fr 50px; gap: 8px; margin-top: 14px; }
+  .compose input { height: 50px; padding: 0 18px; border: 0; border-radius: 999px; font: 400 14.5px var(--ui); color: var(--ink); background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); outline: none; }
+  .compose input::placeholder { color: var(--faint); }
+  .compose button { height: 50px; border: 0; border-radius: 50%; cursor: pointer; display: grid; place-items: center; background: var(--ivory); color: var(--night); }
+  .compose button svg { width: 18px; height: 18px; }
 </style>
 </head>
 <body>
@@ -329,19 +424,20 @@
 <main class="screen" data-screen="wallet">
   <header class="topbar">
     <img class="logo-img" src="img/logo-bbval.png" alt="BBVAL">
-    <div class="avatar"><span>V</span></div>
+    <button class="icon-btn" data-go="concierge" aria-label="Concierge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 0 1 16 0"/><path d="M2 18h20"/><path d="M12 5v2"/></svg></button>
   </header>
   <section class="w-head">
     <div><p class="kicker" id="wGreet">Good evening</p><h1 style="margin-top:4px">Valeria</h1></div>
     <span class="badge"><i></i>Black Infinite</span>
   </section>
-  <div class="mini"><div class="card-art"></div></div>
+  <button class="mini" data-go="card" aria-label="Card details"><div class="card-art"></div><span class="mini-hint">Tap for card details</span></button>
   <section class="balance">
     <div><span class="label">Available credit</span><b class="inf">∞</b><small>Redeemable only with Marcos</small></div>
-    <div><span class="label">Rewards</span><b id="pts">1,225</b><small>Points · never expire</small></div>
+    <div data-go="rewards" style="cursor:pointer"><span class="label">Rewards ›</span><b id="pts">1,225</b><small>Points · never expire</small></div>
   </section>
 
   <div class="sec"><h3>Your perks</h3><span id="perkCount">1 of 4 unlocked</span></div>
+  <div class="complete" id="complete"><span class="label">All perks redeemed</span><h2>Your membership is <em>complete</em></h2><button class="btn" data-go="member" style="margin-top:14px">See your membership</button></div>
   <div class="passes" id="passes"></div>
 
   <div class="sec"><h3>Recent activity</h3><span>Dec 2026</span></div>
@@ -352,11 +448,7 @@
     <li><div><p>Welcome bonus</p><small>For saying yes</small></div><b class="gold">+1,225 pts</b></li>
   </ul>
 
-  <nav class="tabs">
-    <button class="on" data-go="wallet"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg>Wallet</button>
-    <button data-go="benefits"><svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7Z"/></svg>Benefits</button>
-    <button data-go="member"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Member</button>
-  </nav>
+  <nav class="tabs" data-tabs="wallet"></nav>
 </main>
 
 <!-- ================= 4. PERK ================= -->
@@ -429,7 +521,7 @@
     <div class="concierge">
       <div class="avatar"><span>M</span></div>
       <div><p>Marcos</p><small><i></i>Available 24/7 · replies fast</small></div>
-      <a class="icon-btn" id="waBtn" href="#" aria-label="Message your concierge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.9A8 8 0 1 1 21 12Z"/></svg></a>
+      <a class="icon-btn" data-go="concierge" href="#concierge" aria-label="Message your concierge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.9A8 8 0 1 1 21 12Z"/></svg></a>
     </div>
   </div>
 
@@ -442,11 +534,7 @@
     </ul>
   </div>
 
-  <nav class="tabs">
-    <button data-go="wallet"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg>Wallet</button>
-    <button class="on" data-go="benefits"><svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7Z"/></svg>Benefits</button>
-    <button data-go="member"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Member</button>
-  </nav>
+  <nav class="tabs" data-tabs="benefits"></nav>
 </main>
 
 <!-- ================= 6. MEMBER SINCE ================= -->
@@ -461,35 +549,126 @@
     <p class="letter">Every perk in here runs out one day. The limit on this card never will. Merry Christmas, mi amor.</p>
     <p class="sig">— Marcos</p>
   </section>
-  <nav class="tabs">
-    <button data-go="wallet"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg>Wallet</button>
-    <button data-go="benefits"><svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7Z"/></svg>Benefits</button>
-    <button class="on" data-go="member"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Member</button>
-  </nav>
+  <nav class="tabs" data-tabs="member"></nav>
 </main>
 
+
+<!-- ================= 7. CARD DETAILS ================= -->
+<main class="screen" data-screen="card">
+  <header class="topbar">
+    <button class="icon-btn" data-go="wallet" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+    <img class="logo-img" src="img/logo-bbval.png" alt="BBVAL"><span style="width:34px"></span>
+  </header>
+  <section style="margin-top:18px"><p class="kicker">Metal · •••• 1225</p><h1 style="margin-top:6px">Your <em>card</em></h1></section>
+  <div class="flip-stage">
+    <div class="glow"></div>
+    <div class="flip" id="flip">
+      <div class="face card-art"></div>
+      <div class="face back-face">
+        <div class="stripe"></div>
+        <div class="sig-strip"><span>Valeria</span><b id="cvvBack">ILY</b></div>
+        <div class="b-num">5225 1225 2412 1225</div>
+        <div class="b-meta"><span>Valid thru<b>Forever</b></span><span>Limit<b>None</b></span><span>Member<b>Nº 001</b></span></div>
+      </div>
+    </div>
+  </div>
+  <p class="fine" style="margin-top:0">Tap the card to flip it</p>
+  <div class="sheet" style="margin-top:18px">
+    <ul class="rows">
+      <li><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg><span>Card number</span><b>•••• 1225</b></li>
+      <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Valid thru</span><b>Forever</b></li>
+      <li><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Security code<small>Tap to reveal</small></span><b class="cvv" id="cvv">•••</b></li>
+    </ul>
+  </div>
+  <div class="sheet" style="margin-top:12px">
+    <ul class="rows">
+      <li class="toggle-row" id="freeze"><svg viewBox="0 0 24 24"><path d="M12 2v20M4.9 6l14.2 12M19.1 6 4.9 18"/></svg><span>Freeze card<small>Black cards don't freeze</small></span><i class="switch"></i></li>
+      <li class="toggle-row" id="lost"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Report lost</span><b style="font-size:20px">›</b></li>
+    </ul>
+  </div>
+</main>
+
+<!-- ================= 8. LOCKED PERK ================= -->
+<main class="screen" data-screen="locked">
+  <header class="topbar">
+    <button class="icon-btn" data-go="wallet" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+    <img class="logo-img" src="img/logo-bbval.png" alt="BBVAL"><span style="width:34px"></span>
+  </header>
+  <section style="margin-top:18px"><p class="kicker" id="lTag">Perk 02 of 04</p><h1 style="margin-top:6px">Not <em>yet</em>, Valeria</h1><p class="sub">This perk is sealed until its date. No peeking. Your concierge is watching.</p></section>
+  <div class="sealed">
+    <div class="glow"></div>
+    <div class="sealed-card"><span class="wax"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><p class="label">Sealed perk</p><p class="s-date" id="lDate">Dec 25 · 10:00</p></div>
+  </div>
+  <div class="cd-big" id="cdBig"><div><b>00</b><span>days</span></div><div><b>00</b><span>hours</span></div><div><b>00</b><span>min</span></div><div><b>00</b><span>sec</span></div></div>
+  <div class="sheet" style="margin-top:20px"><span class="label">Hints</span><ul class="rows" id="lHints" style="margin-top:6px"></ul></div>
+  <div style="flex:1"></div>
+  <button class="btn ghost" id="remindBtn" style="margin-top:18px">Remind me</button>
+</main>
+
+<!-- ================= 9. REWARDS ================= -->
+<main class="screen" data-screen="rewards">
+  <header class="topbar">
+    <img class="logo-img" src="img/logo-bbval.png" alt="BBVAL">
+    <button class="icon-btn" data-go="concierge" aria-label="Concierge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 0 1 16 0"/><path d="M2 18h20"/><path d="M12 5v2"/></svg></button>
+  </header>
+  <section style="margin-top:18px"><p class="kicker">BBVAL Rewards</p><h1 style="margin-top:6px">Your <em>points</em></h1></section>
+  <div class="pts-hero">
+    <b class="foil" id="ptsBig">1,225</b><span class="label">points · never expire</span>
+    <div class="earn"><span>Every kiss <b>+10</b></span><span>Every hug <b>+5</b></span><span>Every dance <b>+25</b></span></div>
+  </div>
+  <div class="sec"><h3>Redeem</h3><span>Fulfilled by your concierge</span></div>
+  <ul class="catalog" id="catalog"></ul>
+  <nav class="tabs" data-tabs="rewards"></nav>
+</main>
+
+<!-- ================= 10. CONCIERGE ================= -->
+<main class="screen" data-screen="concierge">
+  <header class="topbar">
+    <button class="icon-btn" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+    <img class="logo-img" src="img/logo-bbval.png" alt="BBVAL"><span style="width:34px"></span>
+  </header>
+  <section class="c-head">
+    <div class="avatar big"><span>M</span></div>
+    <h2 style="margin-top:12px">Marcos</h2>
+    <p class="c-status"><i></i>Your personal concierge · online</p>
+  </section>
+  <div class="chat">
+    <p class="bubble">Good evening, Ms. Valeria. How may I be of service tonight?</p>
+    <p class="bubble">Requests are complimentary and never declined.</p>
+  </div>
+  <div style="flex:1"></div>
+  <span class="label" style="margin-top:18px">Quick requests</span>
+  <div class="quick" id="quick"></div>
+  <form class="compose" id="compose"><input id="cText" placeholder="Ask your concierge anything" autocomplete="off"><button aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="m13 6 6 6-6 6"/></svg></button></form>
+</main>
+
+<div class="notif" id="notif" role="button">
+  <span class="app-ico"><img src="img/logo-bbval.png" alt=""></span>
+  <div><p class="n-top"><b>BBVAL Black</b><span>now</span></p><p class="n-title">A new perk just cleared</p><p class="n-body" id="notifBody">Tap to see what you bought.</p></div>
+</div>
+<div class="toast" id="toast"></div>
 <nav class="proto" id="proto"></nav>
 
 <script>
 /* ===== Perks: edit dates, copy and photos here =====
    unlock: when the perk opens (her local time). photo: put files in img/perks/. */
 const PERKS = [
-  { id: 'bracelet', name: 'Fine jewelry', tag: 'Wear it', unlock: '2026-12-24T20:00',
+  { id: 'bracelet', hints: [['gift','Size','Small enough for one hand'],['pin','Where','Closer than you think']], name: 'Fine jewelry', tag: 'Wear it', unlock: '2026-12-24T20:00',
     icon: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="5" r="1.6"/>',
     merchant: 'Fine Jewelry<small>Already paid · don\'t ask how much</small>', amount: '$••••', status: 'Approved by your concierge',
     title: 'Something to <em>wear</em>', note: 'For the wrist that holds my hand.', photo: 'img/perks/bracelet.jpg',
     rows: [['gift', 'How to redeem', 'Look under the tree'], ['clock', 'Valid', 'Forever']] },
-  { id: 'etereo', name: 'Hands & feet, unlimited', tag: 'ETEREO CDMX', unlock: '2026-12-25T10:00',
+  { id: 'etereo', hints: [['clock','Takes','About two hours'],['pin','Where','Somewhere in CDMX']], name: 'Hands & feet, unlimited', tag: 'ETEREO CDMX', unlock: '2026-12-25T10:00',
     icon: '<path d="M10.5 2.5h3v6h-3z"/><path d="M8 11.5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2z"/><path d="M8 14.5h8"/>',
     merchant: 'ETEREO CDMX<small>Mani + pedi · quantity ∞</small>', amount: '∞', status: 'Recurring · never cancels',
     title: 'Unlimited <em>mani-pedi</em>', note: 'You take care of everyone. Now someone takes care of you, as often as you want.', photo: 'img/perks/etereo.jpg',
     rows: [['pin', 'Where', 'ETEREO, CDMX'], ['gift', 'How to redeem', 'Tell your concierge a date'], ['clock', 'Visits left', 'Unlimited']] },
-  { id: 'shopping', name: 'Shopping day', tag: 'Personal shopper', unlock: '2026-12-25T18:00',
+  { id: 'shopping', hints: [['clock','Takes','A whole day'],['user','Bring','Comfy shoes']], name: 'Shopping day', tag: 'Personal shopper', unlock: '2026-12-25T18:00',
     icon: '<path d="M6 7h12l1 14H5Z"/><path d="M9 7a3 3 0 0 1 6 0"/>',
     merchant: 'Boutique credit<small>Personal shopper included (Marcos)</small>', amount: '$••••', status: 'Bag-holder included',
     title: 'A day of <em>shopping</em>', note: 'A gift card, and me holding the bags and saying “it looks amazing” every time. Because it will.', photo: 'img/perks/shopping.jpg',
     rows: [['gift', 'How to redeem', 'Pick a Saturday'], ['user', 'Shopper', 'Marcos, all day']] },
-  { id: 'trip', name: 'Private escape', tag: 'Destination classified', unlock: '2026-12-31T21:00',
+  { id: 'trip', hints: [['clock','Duration','A couple of days'],['pin','Bring','A swimsuit, maybe']], name: 'Private escape', tag: 'Destination classified', unlock: '2026-12-31T21:00',
     icon: '<path d="M2 16 22 8l-8 14-2-6-6-2"/>',
     merchant: 'BBVAL Travel<small>Destination classified · 2 nights</small>', amount: '$••••', status: 'Boarding pass held by concierge',
     title: 'Pack a <em>bag</em>', note: 'A couple of days, just us. Where? You find out when we get there.', photo: 'img/perks/trip.jpg',
@@ -525,14 +704,18 @@ function go(name, arg) {
   screens.forEach(s => s.classList.toggle('on', s.dataset.screen === name));
   if (name === 'wallet') renderWallet();
   if (name === 'perk') openPerk(arg);
+  if (name === 'locked') openLocked(arg);
+  if (name === 'rewards') renderRewards();
+  if (name !== 'locked') clearInterval(cdTimer);
+  if (name !== 'concierge') prev = name;
   document.querySelectorAll('#proto a').forEach(a => a.classList.toggle('on', a.dataset.s === name));
   scrollTo(0, 0);
   history.replaceState(null, '', '#' + name + (arg ? '/' + arg : ''));
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { e.preventDefault(); go(b.dataset.go); } });
-document.getElementById('proto').innerHTML = ['activate', 'activated', 'wallet', 'perk', 'benefits', 'member']
+document.getElementById('proto').innerHTML = ['activate', 'activated', 'wallet', 'card', 'locked', 'perk', 'rewards', 'concierge', 'benefits', 'member']
   .map(s => `<a href="#${s}" data-s="${s}">${s}</a>`).join('');
-document.getElementById('proto').addEventListener('click', e => { const a = e.target.closest('a'); if (a) { e.preventDefault(); go(a.dataset.s, a.dataset.s === 'perk' ? PERKS[0].id : ''); } });
+document.getElementById('proto').addEventListener('click', e => { const a = e.target.closest('a'); if (a) { e.preventDefault(); go(a.dataset.s, a.dataset.s === 'perk' ? PERKS[0].id : a.dataset.s === 'locked' ? PERKS[1].id : ''); } });
 
 /* ===== 1. signature pad ===== */
 (() => {
@@ -557,6 +740,8 @@ function renderWallet() {
   document.getElementById('wGreet').textContent = h < 12 ? 'Good morning' : h < 19 ? 'Good afternoon' : 'Good evening';
   const open = PERKS.filter(isOpen).length;
   document.getElementById('perkCount').textContent = `${open} of ${PERKS.length} unlocked`;
+  document.getElementById('complete').classList.toggle('on', PERKS.every(p => opened.includes(p.id)) || q.has('complete'));
+  document.getElementById('pts').textContent = fmtPts(points);
   // locked passes sit at the back of the stack, the newest open perk sits in front
   const order = [...PERKS].sort((a, b) => (isOpen(a) - isOpen(b)) || (new Date(b.unlock) - new Date(a.unlock)));
   document.getElementById('passes').innerHTML = order.map(p => {
@@ -573,7 +758,7 @@ function renderWallet() {
 document.getElementById('passes').addEventListener('click', e => {
   const b = e.target.closest('.pass'); if (!b) return;
   const p = PERKS.find(p => p.id === b.dataset.perk);
-  if (!isOpen(p)) { b.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], 300); return; }
+  if (!isOpen(p)) { go('locked', p.id); return; }
   go('perk', p.id);
 });
 
@@ -612,11 +797,91 @@ function openPerk(id) {
 })();
 
 /* ===== 5. concierge ===== */
-document.getElementById('waBtn').href = CONCIERGE_WA || '#';
+
+
+
+/* ===== tabs ===== */
+const TAB_DEF = [['wallet','Wallet','<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/>'],
+  ['rewards','Rewards','<path d="M6 3h12l3 6-9 12L3 9Z"/><path d="M3 9h18"/>'],
+  ['benefits','Benefits','<path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7Z"/>'],
+  ['member','Member','<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>']];
+document.querySelectorAll('[data-tabs]').forEach(n => n.innerHTML = TAB_DEF.map(([k, l, ic]) =>
+  `<button class="${k === n.dataset.tabs ? 'on' : ''}" data-go="${k}"><svg viewBox="0 0 24 24">${ic}</svg>${l}</button>`).join(''));
+
+/* ===== toast ===== */
+let toastT;
+function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600); }
+function askConcierge(text) {
+  if (CONCIERGE_WA) { window.open(CONCIERGE_WA + '?text=' + encodeURIComponent('BBVAL Concierge request: ' + text), '_blank'); }
+  else toast('Request sent. Your concierge is on it.');
+}
+
+/* ===== points ===== */
+let points = +(localStorage.getItem('bbval-pts') || 1225);
+const fmtPts = n => n.toLocaleString('en-US');
+const REWARDS = [
+  ['Breakfast in bed', 'Served, not delivered', 300], ['Movie night, you pick', 'No complaints allowed', 250],
+  ['Day off from dishes', 'Valid any day', 400], ['Massage, 20 minutes', 'Timer optional', 500],
+  ['Dinner date, you choose', 'Anywhere in CDMX', 800], ['Win one argument', 'Automatically, no debate', 1200]];
+function renderRewards() {
+  document.getElementById('ptsBig').textContent = fmtPts(points);
+  document.getElementById('catalog').innerHTML = REWARDS.map(([t, d, c], i) =>
+    `<li><div><p>${t}</p><small>${d} · ${fmtPts(c)} pts</small></div><button data-r="${i}" ${points < c ? 'disabled' : ''}>Redeem</button></li>`).join('');
+}
+document.getElementById('catalog').addEventListener('click', e => {
+  const b = e.target.closest('button[data-r]'); if (!b) return; const [t, , c] = REWARDS[b.dataset.r];
+  points -= c; localStorage.setItem('bbval-pts', points); renderRewards(); document.getElementById('pts').textContent = fmtPts(points);
+  askConcierge(t);
+});
+
+/* ===== card details ===== */
+document.getElementById('flip').onclick = e => e.currentTarget.classList.toggle('on');
+document.getElementById('cvv').onclick = e => { e.currentTarget.textContent = e.currentTarget.textContent === 'ILY' ? '•••' : 'ILY'; };
+document.getElementById('freeze').onclick = () => { const sw = document.querySelector('#freeze .switch'); sw.classList.add('try'); setTimeout(() => sw.classList.remove('try'), 350); toast("Nice try. This card can't be frozen."); };
+document.getElementById('lost').onclick = () => toast("Impossible. This card always finds its way back to you.");
+
+/* ===== locked perk ===== */
+let cdTimer;
+function openLocked(id) {
+  const p = PERKS.find(p => p.id === id) || PERKS[1], i = PERKS.indexOf(p);
+  document.getElementById('lTag').textContent = `Perk ${String(i + 1).padStart(2, '0')} of ${String(PERKS.length).padStart(2, '0')}`;
+  const d = new Date(p.unlock);
+  document.getElementById('lDate').textContent = fmtDate(p.unlock) + ' · ' + d.toTimeString().slice(0, 5);
+  document.getElementById('lHints').innerHTML = (p.hints || []).map(([ic, k, v]) => `<li>${svg(ICONS[ic])}<span>${k}</span><b>${v}</b></li>`).join('');
+  const tick = () => {
+    let ms = Math.max(0, d - now()); const parts = [864e5, 36e5, 6e4, 1e3].map(u => { const n = Math.floor(ms / u); ms -= n * u; return String(n).padStart(2, '0'); });
+    document.querySelectorAll('#cdBig b').forEach((b, k) => b.textContent = parts[k]);
+    if (d - now() <= 0 && !q.get('now')) { clearInterval(cdTimer); go('perk', p.id); }
+  };
+  clearInterval(cdTimer); tick(); cdTimer = setInterval(tick, 1000);
+}
+document.getElementById('remindBtn').onclick = () => toast("We'll let you know the moment it clears.");
+
+/* ===== concierge ===== */
+const QUICK = ['Coffee, please', 'I need a hug', "I'm hungry", 'Plan a date', 'Pick me up', 'Surprise me'];
+document.getElementById('quick').innerHTML = QUICK.map(t => `<button>${t}</button>`).join('');
+function sendChat(t) {
+  const c = document.querySelector('.chat'); c.insertAdjacentHTML('beforeend', `<p class="bubble me">${t.replace(/</g, '&lt;')}</p>`);
+  setTimeout(() => { c.insertAdjacentHTML('beforeend', '<p class="bubble">Right away, Ms. Valeria.</p>'); askConcierge(t); }, 700);
+}
+document.getElementById('quick').addEventListener('click', e => { const b = e.target.closest('button'); if (b) sendChat(b.textContent); });
+document.getElementById('compose').onsubmit = e => { e.preventDefault(); const i = document.getElementById('cText'); if (i.value.trim()) { sendChat(i.value.trim()); i.value = ''; } };
+let prev = 'wallet';
+document.querySelector('[data-back]').onclick = () => go(prev);
+
+/* ===== notification: a perk is open but not yet seen ===== */
+function maybeNotify() {
+  const fresh = PERKS.filter(p => isOpen(p) && !opened.includes(p.id)).pop(); const n = document.getElementById('notif');
+  if (!fresh || q.has('nonotif')) return;
+  document.getElementById('notifBody').textContent = fresh.name + ' · tap to see what you bought.';
+  setTimeout(() => n.classList.add('on'), 900); setTimeout(() => n.classList.remove('on'), 7000);
+  n.onclick = () => { n.classList.remove('on'); go('perk', fresh.id); };
+}
 
 /* ===== start ===== */
 const [start, arg] = location.hash.slice(1).split('/');
 go(start || (localStorage.getItem('bbval-active') ? 'wallet' : 'activate'), arg);
+if ((start || 'wallet') === 'wallet') maybeNotify();
 </script>
 </body>
 </html>
